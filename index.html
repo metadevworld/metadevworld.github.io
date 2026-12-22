@@ -112,7 +112,7 @@ footer svg{width:34px;height:34px}
  <nav aria-label="Hub views">
   <a href="#world" data-v="world">Hub world</a>
   <a href="#projects" data-v="projects">All projects</a>
-  <a href="news/">News</a>
+  <a href="news/index.html">News</a>
   <a href="#support" data-v="support">Support the work</a>
   <a href="#studio" data-v="studio">Studio</a>
  </nav>
@@ -130,7 +130,7 @@ footer svg{width:34px;height:34px}
   <div class="under" id="under"></div>
   <div class="cta">
    <div><h2>Hear about new planets first</h2><p class="lede">Launches, new regions and studio news, in your inbox now and then.</p></div>
-   <div class="acts"><a class="btn pri" href="#list">Join the list</a><a class="btn" href="news/">Read Patch Notes</a></div>
+   <div class="acts"><a class="btn pri" href="#list">Join the list</a><a class="btn" href="news/index.html">Read Patch Notes</a></div>
   </div>
  </div>
 </section>
@@ -157,7 +157,7 @@ footer svg{width:34px;height:34px}
   <div>
    <h1>About MetaDevWorld</h1>
    <p class="lede">MetaDevWorld is a universe of cozy games, courses and goods for people who build with code. Each project is a planet of its own, and there's always room for one more.</p>
-   <div class="acts"><a class="btn pri" href="#list">Join the list</a><a class="btn" href="news/">Read Patch Notes</a><a class="btn" href="#" data-out>Instagram ↗</a></div>
+   <div class="acts"><a class="btn pri" href="#list">Join the list</a><a class="btn" href="news/index.html">Read Patch Notes</a><a class="btn" href="#" data-out>Instagram ↗</a></div>
   </div>
  </div>
 </section>
@@ -174,7 +174,7 @@ footer svg{width:34px;height:34px}
   <h1>Join the MetaDevWorld list</h1>
   <p class="lede">New planets, new regions and launches, in your inbox now and then.</p>
   <form class="form mdw-signup" data-mdw-signup data-form="MetaDevWorld list" data-source="hub" novalidate><label for="le-n">First name <span class="opt">(optional)</span></label><input id="le-n" name="name" type="text" autocomplete="given-name" maxlength="80"><label for="le-e">Email</label><input id="le-e" name="email" type="email" required autocomplete="email" maxlength="200" placeholder="you@example.com"><fieldset class="picks"><legend>What would you like to hear about?</legend><label class="pick"><input type="checkbox" name="interests" value="Brightloom"> Brightloom</label><label class="pick"><input type="checkbox" name="interests" value="Sparkle.exe RP"> Sparkle.exe RP</label><label class="pick"><input type="checkbox" name="interests" value="Free freeCodeCamp Bootcamp"> Free freeCodeCamp Bootcamp</label><label class="pick"><input type="checkbox" name="interests" value="Tech Tykes"> Tech Tykes</label><label class="pick"><input type="checkbox" name="interests" value="SeekWare"> SeekWare</label><label class="pick"><input type="checkbox" name="interests" value="fullydeveloped.io"> fullydeveloped.io</label><label class="pick"><input type="checkbox" name="interests" value="Koding Kreations"> Koding Kreations</label><label class="pick"><input type="checkbox" name="interests" value="Patch Notes news"> Patch Notes news</label></fieldset><fieldset class="picks"><legend>Languages you code in or want to learn <span class="opt">(optional)</span></legend><label class="pick"><input type="checkbox" name="languages" value="JavaScript / TypeScript"> JavaScript / TypeScript</label><label class="pick"><input type="checkbox" name="languages" value="Python"> Python</label><label class="pick"><input type="checkbox" name="languages" value="Java"> Java</label><label class="pick"><input type="checkbox" name="languages" value="C# / .NET"> C# / .NET</label><label class="pick"><input type="checkbox" name="languages" value="Go"> Go</label><label class="pick"><input type="checkbox" name="languages" value="Rust"> Rust</label><label class="pick"><input type="checkbox" name="languages" value="C / C++"> C / C++</label><label class="pick"><input type="checkbox" name="languages" value="Swift / Kotlin"> Swift / Kotlin</label><label class="pick"><input type="checkbox" name="languages" value="Other"> Other</label></fieldset><fieldset class="picks"><legend>Where are you in tech? <span class="opt">(optional)</span></legend><label class="pick"><input type="radio" name="level" value="Student or learning to code"> Student or learning to code</label><label class="pick"><input type="radio" name="level" value="Early career engineer"> Early career engineer</label><label class="pick"><input type="radio" name="level" value="Mid career engineer"> Mid career engineer</label><label class="pick"><input type="radio" name="level" value="Senior engineer"> Senior engineer</label><label class="pick"><input type="radio" name="level" value="Tech startup founder"> Tech startup founder</label><label class="pick"><input type="radio" name="level" value="Other"> Other</label></fieldset><div class="hp" aria-hidden="true"><label for="le-w">Leave this empty</label><input id="le-w" name="website" type="text" tabindex="-1" autocomplete="off"></div><button class="btn pri" type="submit">Join the list</button><p class="msg" role="status"></p></form>
-  <p class="small">Want the week in AI and tech too? <a href="news/">Read Patch Notes</a>.</p>
+  <p class="small">Want the week in AI and tech too? <a href="news/index.html">Read Patch Notes</a>.</p>
  </div>
 </section>
 </main>
@@ -490,8 +490,8 @@ var MDW_PROJECTS = [
     support: 'Join the list to hear when it opens.', go: ['Join the list', '#list'] },
   { id: 'news', name: 'Patch Notes', by: 'MetaDevWorld news', stat: 'Every Monday', pill: '#ffc2de', x: 500, y: 92, r: 42,
     blurb: 'The week in AI and tech, with one thing to learn and one thing to try from every story.',
-    acts: [['Read Patch Notes', 'news/'], ['Get it every Monday', 'news/#subscribe']], boxes: [],
-    support: 'Read it, share it, and subscribe to get it every Monday.', go: ['Read Patch Notes', 'news/'] }
+    acts: [['Read Patch Notes', 'news/index.html'], ['Get it every Monday', 'news/index.html#subscribe']], boxes: [],
+    support: 'Read it, share it, and subscribe to get it every Monday.', go: ['Read Patch Notes', 'news/index.html'] }
 ];
 
 

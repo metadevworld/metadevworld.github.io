@@ -129,7 +129,7 @@ const page = ({ title, desc, base, body }) => `<!DOCTYPE html>
 </head>
 <body>
 ${body}
-<footer><div class="wrap">${esc(site.name)} is a ${esc(site.brand)} newsletter. Every story links to its original source, and we note when a fact is a company's own claim.<br><a href="${base}../">Back to the MetaDevWorld hub</a> · © ${new Date().getFullYear()} ${esc(site.brand)}</div></footer>
+<footer><div class="wrap">${esc(site.name)} is a ${esc(site.brand)} newsletter. Every story links to its original source, and we note when a fact is a company's own claim.<br><a href="${base}../index.html">Back to the MetaDevWorld hub</a> · © ${new Date().getFullYear()} ${esc(site.brand)}</div></footer>
 <script src="${base}assets/site.js"></script>
 <script src="${base}../signup.js" defer></script>
 </body>
