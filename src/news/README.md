@@ -7,7 +7,7 @@
 4. Run `node src/news/build.mjs`. The finished site lands in /news at the top of the repo (home page with every issue, one page per issue, newest first), which is metadevworld.com/news once the site is live. The build stops and lists what to fix if a field is missing.
 
 ## Turn on subscribing (the one missing piece)
-Paste the embed code from your newsletter platform (Kit: form > Publish > JavaScript; beehiiv: subscribe form > Get embed code) into subscribe-embed.html and build again. It replaces the placeholder form on the home page and every issue. Until then the form tells visitors sign-ups open soon.
+The subscribe form is the site's shared sign-up form, saved to the private MetaDevWorld sign-ups Sheet. To turn it on, see src/signup/README.md. Until then the form tells visitors sign-ups open soon.
 
 ## Other files
 - site.json: name, tagline, cadence and subscribe wording.

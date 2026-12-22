@@ -74,3 +74,15 @@ button.alt{background:var(--card);color:var(--ink)}
 footer{border-top:3px solid var(--line);padding:22px 0 36px;font-size:14px;color:var(--muted)}
 @media(prefers-reduced-motion:no-preference){article,.latest{transition:transform .2s}article:hover{transform:translate(-2px,-2px)}}
 @media(max-width:600px){.term{font-size:13px}.term ol{padding-left:36px}body{font-size:16.5px}}
+
+.subform{display:grid;gap:8px;max-width:520px}
+.subform label{font-weight:800}
+.subform input[type=text],.subform input[type=email]{font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border:2.5px solid var(--line);background:var(--bg,#fff);color:inherit}
+.subform button{justify-self:start}
+.subform .picks{border:2.5px solid var(--line);padding:10px 14px 12px;margin:6px 0 4px;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 14px}
+.subform .picks legend{font-weight:800;padding:0 6px}
+.subform .pick{font-weight:600;display:flex;gap:8px;align-items:center}
+.subform .pick input{width:20px;height:20px;accent-color:#ff4fa3}
+.subform .msg{font-weight:800;min-height:1.5em;margin:4px 0 0}
+.subform .opt{font-weight:600;opacity:.75}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

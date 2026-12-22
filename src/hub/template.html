@@ -99,7 +99,7 @@ h2{font:700 clamp(26px,3.6vw,34px)/1.1 Fredoka,Nunito,sans-serif;margin:0;text-w
 .cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:22px;padding:18px 22px;border:2.5px solid var(--line);border-radius:22px;background:var(--card);box-shadow:5px 5px 0 var(--shadow)}.cta h2{margin-bottom:4px}.cta .acts{margin:0}
 .form{display:grid;gap:8px;margin-top:16px;max-width:460px}.form label{font-weight:800}
 .form input{min-height:50px;font:inherit;font-size:16px;padding:8px 14px;border:2.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
-.form .btn{justify-self:start}.msg{margin:4px 0 0;font-weight:800;min-height:1.5em}
+.form .btn{justify-self:start}.picks{border:2.5px solid var(--line);border-radius:14px;padding:10px 14px 12px;margin:6px 0 4px;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 14px}.picks legend{font-weight:800;padding:0 6px}.pick{font-weight:600!important;display:flex;gap:8px;align-items:center}.pick input{min-height:auto;width:20px;height:20px;accent-color:var(--pink,#ff4fa3)}.opt{font-weight:600;opacity:.75}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.msg{margin:4px 0 0;font-weight:800;min-height:1.5em}
 footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:20px max(4vw,14px);border-top:2.5px solid var(--line);color:var(--muted);font-size:14px}
 footer svg{width:34px;height:34px}
 [hidden]{display:none!important}
@@ -230,7 +230,6 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape')closeP();
  const t=e.target;if((e.key==='Enter'||e.key===' ')&&t.classList&&t.classList.contains('pl')){e.preventDefault();openP(t.dataset.id)}
 });
-document.querySelectorAll('form[data-signup-soon]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('.msg').textContent='Sign-ups open soon. Check back here.'}));
 const views=['world','projects','support','studio','join','list'];
 function route(){
  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'world';
@@ -241,5 +240,6 @@ function route(){
 window.addEventListener('hashchange',route);route();
 }
 </script>
+<script src="signup.js" defer></script>
 </body>
 </html>

@@ -70,11 +70,4 @@
     if (fn) fn(el);
   }
 
-  // Subscribe form shown before a newsletter service is connected
-  for (const form of document.querySelectorAll('form[data-signup-soon]')) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      form.nextElementSibling.textContent = 'Sign-ups open soon. Check back here.';
-    });
-  }
 }

@@ -15,12 +15,10 @@ To rebuild after a change: `node src/hub/build.js`
 
 ### Email sign-ups
 
-The hub has two sign-up forms: the MetaDevWorld list and Brightloom early access.
-Paste a newsletter platform's embed code into `src/hub/signup-list-embed.html` or
-`src/hub/signup-early-embed.html` and rebuild. Until a file has embed code, its form
-tells visitors sign-ups open soon and collects nothing.
+The hub's list, Brightloom early access and Patch Notes all use one form (`src/signup/`) that saves to a private
+Google Sheet through a small script. See `src/signup/README.md` to turn it on. Until then the forms say sign-ups open soon.
 
 ## News
 
 `/news` is Patch Notes, the MetaDevWorld newsletter, built from `src/news/`.
-See `src/news/README.md` to add an issue or turn on its subscribe form, then run `node src/news/build.mjs`.
+See `src/news/README.md` to add an issue, then run `node src/news/build.mjs`.

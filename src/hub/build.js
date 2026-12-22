@@ -22,12 +22,11 @@ const icons = 'var MDW_ICONS = ' + JSON.stringify({ fashionPlanet: inner('fashio
 fs.writeFileSync(path.join(here, 'icons.gen.js'), icons + "if (typeof module !== 'undefined') module.exports = MDW_ICONS;\n");
 const art = fs.readFileSync(path.join(here, 'art.js'), 'utf8').replace("if (typeof module !== 'undefined') module.exports = MDW_ART;", '');
 const projects = fs.readFileSync(path.join(here, 'projects.js'), 'utf8').replace("if (typeof module !== 'undefined') module.exports = MDW_PROJECTS;", '');
-/* Email sign-ups. Paste a newsletter platform's embed code into signup-list-embed.html (the MetaDevWorld list)
-   or signup-early-embed.html (Brightloom early access) and build again. Until then the form says sign-ups open soon. */
-const embed = name => { const f = path.join(here, name); return fs.existsSync(f) ? fs.readFileSync(f, 'utf8').trim() : ''; };
-const soon = (id, label) => `<form class="form" data-signup-soon><label for="${id}">Email</label><input id="${id}" type="email" required autocomplete="email" placeholder="you@example.com"><button class="btn pri" type="submit">${label}</button><p class="msg" role="status"></p></form>`;
-const signupList = embed('signup-list-embed.html') || soon('le', 'Join the list');
-const signupEarly = embed('signup-early-embed.html') || soon('je', 'Get early access');
+/* Email sign-ups: one shared form (src/signup/form.js), sent by /signup.js to the private sign-ups Sheet. See src/signup/README.md. */
+const { formHTML } = require('../signup/form.js');
+require('../signup/build.js')();
+const signupList = formHTML({ id: 'le', form: 'MetaDevWorld list', source: 'hub', button: 'Join the list' });
+const signupEarly = formHTML({ id: 'je', form: 'Brightloom early access', source: 'hub', checked: ['Brightloom'], button: 'Get early access' });
 const out = fs.readFileSync(path.join(here, 'template.html'), 'utf8')
   .replace('{{LOCKUP}}', () => lockup).replace('{{ICON}}', () => big).replace('{{FOOTICON}}', () => foot)
   .replace('{{ART}}', () => icons + art).replace('{{SIGNUP_LIST}}', () => signupList).replace('{{SIGNUP_EARLY}}', () => signupEarly).replace('{{PROJECTS}}', () => projects);

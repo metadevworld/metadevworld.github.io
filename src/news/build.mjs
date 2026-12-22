@@ -1,14 +1,18 @@
 // Patch Notes site builder. No dependencies: run `node build.mjs` from this folder.
-// Reads site.json, subscribe-embed.html and issues/*.md; writes the finished site to /news at the top of this repo.
+// Reads site.json and issues/*.md; writes the finished site to /news at the top of this repo.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, '..', '..', 'news');
 const site = JSON.parse(readFileSync(join(ROOT, 'site.json'), 'utf8'));
-const embedPath = join(ROOT, 'subscribe-embed.html');
-const embed = existsSync(embedPath) ? readFileSync(embedPath, 'utf8').trim() : '';
+// The subscribe form is the site's shared sign-up form (src/signup), sent by /signup.js to the private sign-ups Sheet.
+const require = createRequire(import.meta.url);
+const { formHTML } = require('../signup/form.js');
+const endpoint = require('../signup/build.js')();
+let formNo = 0;
 const problems = [];
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -107,9 +111,7 @@ const fmtDate = (iso) => {
 };
 
 function subscribeBlock() {
-  const inner = embed
-    ? `<div class="embed">${embed}</div>`
-    : `<form class="row" data-signup-soon><label for="em">Email</label><input type="email" id="em" required autocomplete="email" placeholder="you@example.com"><button type="submit">Subscribe</button></form><p class="msg" role="status"></p>`;
+  const inner = formHTML({ id: 'pn' + (++formNo), form: 'Patch Notes', source: 'news', checked: ['Patch Notes news'], button: 'Subscribe', cls: 'subform' });
   return `<section class="sub" id="subscribe"><h2>${esc(site.subscribeHeading)}</h2><p>${esc(site.subscribeText)}</p>${inner}</section>`;
 }
 
@@ -129,6 +131,7 @@ const page = ({ title, desc, base, body }) => `<!DOCTYPE html>
 ${body}
 <footer><div class="wrap">${esc(site.name)} is a ${esc(site.brand)} newsletter. Every story links to its original source, and we note when a fact is a company's own claim.<br><a href="${base}../">Back to the MetaDevWorld hub</a> · © ${new Date().getFullYear()} ${esc(site.brand)}</div></footer>
 <script src="${base}assets/site.js"></script>
+<script src="${base}../signup.js" defer></script>
 </body>
 </html>
 `;
@@ -190,4 +193,4 @@ const asc = [...issues].reverse();
 asc.forEach((iss, n) => writeFileSync(join(OUT, 'issues', `${iss.number}.html`), issuePage(iss, asc[n - 1], asc[n + 1])));
 writeFileSync(join(OUT, 'index.html'), homePage(issues));
 console.log(`Built ${issues.length} issue(s) into /news.`);
-if (!embed) console.log('Note: subscribe-embed.html is empty, so the subscribe form says sign-ups open soon. Paste your newsletter platform\'s embed code there and build again.');
+if (!endpoint) console.log('Note: src/signup/endpoint.txt is empty, so the subscribe form says sign-ups open soon. See src/signup/README.md.');
