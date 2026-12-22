@@ -1,6 +1,7 @@
 /* One sign-up form for every MetaDevWorld page. Used by src/hub/build.js and src/news/build.mjs.
    formHTML() writes the form; /signup.js (made by build.js here) sends it.
-   To add a sign-up to another page: put formHTML({ ... }) in the page and load /signup.js. */
+   The site keeps one sign-up form, on the hub's list page. Other pages link to it with
+   index.html?from=<page>#list (or #join to tick Brightloom), and the Sheet records the from value. */
 'use strict';
 const INTERESTS = ['Brightloom', 'Sparkle.exe RP', 'Free freeCodeCamp Bootcamp', 'Tech Tykes', 'SeekWare', 'fullydeveloped.io', 'Koding Kreations', 'Patch Notes news'];
 const LANGUAGES = ['JavaScript / TypeScript', 'Python', 'Java', 'C# / .NET', 'Go', 'Rust', 'C / C++', 'Swift / Kotlin', 'Other'];

@@ -33,7 +33,7 @@ var MDW_PROJECTS = [
     support: 'Join the list to hear when it opens.', go: ['Join the list', '#list'] },
   { id: 'news', name: 'Patch Notes', by: 'MetaDevWorld news', stat: 'Every Monday', pill: '#ffc2de', x: 500, y: 92, r: 42,
     blurb: 'The week in AI and tech, with one thing to learn and one thing to try from every story.',
-    acts: [['Read Patch Notes', 'news/index.html'], ['Get it every Monday', 'news/index.html#subscribe']], boxes: [],
+    acts: [['Read Patch Notes', 'news/index.html'], ['Get it every Monday', '#list']], boxes: [],
     support: 'Read it, share it, and subscribe to get it every Monday.', go: ['Read Patch Notes', 'news/index.html'] }
 ];
 if (typeof module !== 'undefined') module.exports = MDW_PROJECTS;

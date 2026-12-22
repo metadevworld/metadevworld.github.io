@@ -1,6 +1,6 @@
 # Sign-ups
 
-Every sign-up form on the site (the hub's list, Brightloom early access, Patch Notes) saves to one private Google Sheet:
+The site has one sign-up form, on the hub's list page (`index.html#list`; `#join` opens it with Brightloom ticked). It saves to one private Google Sheet:
 **MetaDevWorld sign-ups** in The Vault > MetaDevWorld. It has one row per sign-up: time, first name, email,
 interests, languages, where they are in tech, the page it came from, and which form. Only email is required.
 The pick lists live in `form.js`.
@@ -22,10 +22,11 @@ once per 10 minutes, and no more than 20 sign-ups a minute are taken in all. The
 4. Copy the Web app URL (it ends in `/exec`) into `src/signup/endpoint.txt`, then run `node src/hub/build.js`
    and `node src/news/build.mjs`.
 
-Until step 4, the forms say "Sign-ups open soon. Check back here." and send nothing.
+Until step 4, the form says "Sign-ups open soon. Check back here." and send nothing.
 
 If you change `apps-script.gs` later, deploy again with Manage deployments > Edit > New version, so the URL stays the same.
 
-## Add a form to another page
+## Send people here from another page
 
-Use `formHTML()` from `form.js` in that page's build, give it a `form` name and a `source`, and load `/signup.js` on the page.
+Link to the hub with `?from=` and a short name, for example `index.html?from=news#list` or
+`https://metadevworld.com/?from=brightloom-demo#join`. The Sheet's "Signed up from" column records that name.

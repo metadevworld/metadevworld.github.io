@@ -15,8 +15,8 @@ To rebuild after a change: `node src/hub/build.js`
 
 ### Email sign-ups
 
-The hub's list, Brightloom early access and Patch Notes all use one form (`src/signup/`) that saves to a private
-Google Sheet through a small script. See `src/signup/README.md` to turn it on. Until then the forms say sign-ups open soon.
+The site has one sign-up form, on the hub's list page; Patch Notes and the Brightloom demo link to it. It saves to a
+private Google Sheet through a small script. See `src/signup/README.md` to turn it on. Until then the form says sign-ups open soon.
 
 ## News
 

@@ -162,17 +162,10 @@ footer svg{width:34px;height:34px}
  </div>
 </section>
 
-<section class="band" id="v-join" data-view="join" hidden>
- <div class="wrap" style="max-width:640px">
-  <h1>Brightloom early access</h1>
-  <p class="lede">Members play new regions as they open and help fund the game's next chapters.</p>
-  {{SIGNUP_EARLY}}
- </div>
-</section>
 <section class="band" id="v-list" data-view="list" hidden>
  <div class="wrap" style="max-width:640px">
   <h1>Join the MetaDevWorld list</h1>
-  <p class="lede">New planets, new regions and launches, in your inbox now and then.</p>
+  <p class="lede">New planets, Brightloom early access, launches and Patch Notes, in your inbox now and then.</p>
   {{SIGNUP_LIST}}
   <p class="small">Want the week in AI and tech too? <a href="news/index.html">Read Patch Notes</a>.</p>
  </div>
@@ -232,7 +225,8 @@ document.addEventListener('keydown',e=>{
 });
 const views=['world','projects','support','studio','join','list'];
 function route(){
- const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'world';
+ let v=views.includes(location.hash.slice(1))?location.hash.slice(1):'world';
+ if(v==='join'){v='list';const b=document.querySelector('#v-list input[name="interests"][value="Brightloom"]');if(b)b.checked=true}
  document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
  document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  closeP();window.scrollTo(0,0);

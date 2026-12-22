@@ -25,10 +25,9 @@ const projects = fs.readFileSync(path.join(here, 'projects.js'), 'utf8').replace
 /* Email sign-ups: one shared form (src/signup/form.js), sent by /signup.js to the private sign-ups Sheet. See src/signup/README.md. */
 const { formHTML } = require('../signup/form.js');
 require('../signup/build.js')();
-const signupList = formHTML({ id: 'le', form: 'MetaDevWorld list', source: 'hub', button: 'Join the list' });
-const signupEarly = formHTML({ id: 'je', form: 'Brightloom early access', source: 'hub', checked: ['Brightloom'], button: 'Get early access' });
+const signupList = formHTML({ id: 'le', form: 'MetaDevWorld list', source: 'hub', button: 'Join the list' }); /* the site's one sign-up form; every other page links here (#list, or #join to tick Brightloom) */
 const out = fs.readFileSync(path.join(here, 'template.html'), 'utf8')
   .replace('{{LOCKUP}}', () => lockup).replace('{{ICON}}', () => big).replace('{{FOOTICON}}', () => foot)
-  .replace('{{ART}}', () => icons + art).replace('{{SIGNUP_LIST}}', () => signupList).replace('{{SIGNUP_EARLY}}', () => signupEarly).replace('{{PROJECTS}}', () => projects);
+  .replace('{{ART}}', () => icons + art).replace('{{SIGNUP_LIST}}', () => signupList).replace('{{PROJECTS}}', () => projects);
 fs.writeFileSync(path.join(here, '..', '..', 'index.html'), out);
 console.log('index.html', out.length, 'bytes');

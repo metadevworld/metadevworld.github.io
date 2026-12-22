@@ -3,16 +3,11 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createRequire } from 'node:module';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, '..', '..', 'news');
 const site = JSON.parse(readFileSync(join(ROOT, 'site.json'), 'utf8'));
-// The subscribe form is the site's shared sign-up form (src/signup), sent by /signup.js to the private sign-ups Sheet.
-const require = createRequire(import.meta.url);
-const { formHTML } = require('../signup/form.js');
-const endpoint = require('../signup/build.js')();
-let formNo = 0;
+// Subscribing happens on the hub's one sign-up page; these pages link there with ?from=news.
 const problems = [];
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -110,12 +105,11 @@ const fmtDate = (iso) => {
   return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 };
 
-function subscribeBlock() {
-  const inner = formHTML({ id: 'pn' + (++formNo), form: 'Patch Notes', source: 'news', checked: ['Patch Notes news'], button: 'Subscribe', cls: 'subform' });
-  return `<section class="sub" id="subscribe"><h2>${esc(site.subscribeHeading)}</h2><p>${esc(site.subscribeText)}</p>${inner}</section>`;
+function subscribeBlock(base) {
+  return `<section class="sub" id="subscribe"><div class="sub-copy"><h2>${esc(site.subscribeHeading)}</h2><p>${esc(site.subscribeText)}</p></div><a class="btn" href="${base}../index.html?from=news#list">Join the list</a></section>`;
 }
 
-const page = ({ title, desc, base, body }) => `<!DOCTYPE html>
+const page = ({ title, desc, base, body, wide }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -127,11 +121,10 @@ const page = ({ title, desc, base, body }) => `<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${base}assets/style.css">
 </head>
-<body>
+<body${wide ? ' class="wide"' : ''}>
 ${body}
 <footer><div class="wrap">${esc(site.name)} is a ${esc(site.brand)} newsletter. Every story links to its original source, and we note when a fact is a company's own claim.<br><a href="${base}../index.html">Back to the MetaDevWorld hub</a> · © ${new Date().getFullYear()} ${esc(site.brand)}</div></footer>
 <script src="${base}assets/site.js"></script>
-<script src="${base}../signup.js" defer></script>
 </body>
 </html>
 `;
@@ -154,7 +147,7 @@ function issuePage(issue, prev, next) {
 </div></header>
 <main><div class="wrap">${meta.intro ? `<p class="lead">${inline(meta.intro)}</p>` : ''}
 ${cards}
-${subscribeBlock()}
+${subscribeBlock('../')}
 ${nav}
 </div></main>`,
   });
@@ -162,18 +155,22 @@ ${nav}
 
 function homePage(issues) {
   const [latest, ...rest] = issues;
-  const item = (i) => `<li><span class="no">Issue ${i.number} · ${esc(fmtDate(i.meta.date))}</span><h2><a href="issues/${i.number}.html">${inline(i.stories[0].title)}</a></h2><p>${inline(i.meta.summary)}</p></li>`;
+  const date = (i) => esc(fmtDate(i.meta.date));
+  const heads = (i, base) => i.stories.map((st) => `<li><a href="${base}#${st.id}">${st.tag ? `<span class="tag ${esc(st.color)}">${esc(st.tag)}</span>` : ''}<span>${inline(st.title)}</span></a></li>`).join('');
+  const card = (i) => `<li class="icard"><a href="issues/${i.number}.html"><span class="no">Issue ${i.number} · ${date(i)}</span><h3>${inline(i.stories[0].title)}</h3><p>${inline(i.meta.summary)}</p><span class="more-link">Read issue ${i.number} →</span></a></li>`;
   return page({
     title: `${site.name} from ${site.brand}`,
     desc: `${site.name} is a weekly AI and tech newsletter from ${site.brand}. Each story comes with one idea to learn and one thing to try. This page lists every issue.`,
     base: '',
+    wide: true,
     body: `<header class="mast"><div class="wrap">${brandLink('')}
 <h1>${esc(site.name)}</h1><p class="dek">${esc(site.tagline)}</p><p class="meta">A new issue ${esc(site.cadence)}.</p>
 </div></header>
 <main><div class="wrap">
-${latest ? `<section class="latest"><p class="sec">Latest issue</p><span class="no fd">Issue ${latest.number} · ${esc(fmtDate(latest.meta.date))}</span><h2>${inline(latest.stories[0].title)}</h2><p>${inline(latest.meta.summary)}</p><a class="btn" href="issues/${latest.number}.html">Read issue ${latest.number}</a></section>` : ''}
-${subscribeBlock()}
-${rest.length ? `<p class="sec">Past issues</p><ul class="issues">${rest.map(item).join('')}</ul>` : ''}
+${latest ? `<section class="feature"><div class="f-main"><p class="sec">Latest issue</p><span class="no fd">Issue ${latest.number} · ${date(latest)}${latest.meta.covers ? ' · ' + esc(latest.meta.covers) : ''}</span><h2><a href="issues/${latest.number}.html">${inline(latest.stories[0].title)}</a></h2><p>${inline(latest.meta.summary)}</p><a class="btn" href="issues/${latest.number}.html">Read issue ${latest.number}</a></div>
+<div class="f-list"><p class="sec">In this issue</p><ol class="heads">${heads(latest, `issues/${latest.number}.html`)}</ol></div></section>` : ''}
+${subscribeBlock('')}
+${rest.length ? `<section class="past"><p class="sec">Past issues</p><ul class="igrid">${rest.map(card).join('')}</ul></section>` : ''}
 </div></main>`,
   });
 }
@@ -193,4 +190,3 @@ const asc = [...issues].reverse();
 asc.forEach((iss, n) => writeFileSync(join(OUT, 'issues', `${iss.number}.html`), issuePage(iss, asc[n - 1], asc[n + 1])));
 writeFileSync(join(OUT, 'index.html'), homePage(issues));
 console.log(`Built ${issues.length} issue(s) into /news.`);
-if (!endpoint) console.log('Note: src/signup/endpoint.txt is empty, so the subscribe form says sign-ups open soon. See src/signup/README.md.');
