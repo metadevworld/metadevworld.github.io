@@ -96,6 +96,7 @@ h2{font:700 clamp(26px,3.6vw,34px)/1.1 Fredoka,Nunito,sans-serif;margin:0;text-w
 .studio{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:clamp(16px,4vw,44px);align-items:center}
 .studio .big{width:100%;max-width:220px;height:auto}
 @media (max-width:640px){.studio{grid-template-columns:1fr}.studio .big{max-width:150px}}
+.cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:22px;padding:18px 22px;border:2.5px solid var(--line);border-radius:22px;background:var(--card);box-shadow:5px 5px 0 var(--shadow)}.cta h2{margin-bottom:4px}.cta .acts{margin:0}
 .form{display:grid;gap:8px;margin-top:16px;max-width:460px}.form label{font-weight:800}
 .form input{min-height:50px;font:inherit;font-size:16px;padding:8px 14px;border:2.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
 .form .btn{justify-self:start}.msg{margin:4px 0 0;font-weight:800;min-height:1.5em}
@@ -111,6 +112,7 @@ footer svg{width:34px;height:34px}
  <nav aria-label="Hub views">
   <a href="#world" data-v="world">Hub world</a>
   <a href="#projects" data-v="projects">All projects</a>
+  <a href="news/">News</a>
   <a href="#support" data-v="support">Support the work</a>
   <a href="#studio" data-v="studio">Studio</a>
  </nav>
@@ -126,6 +128,10 @@ footer svg{width:34px;height:34px}
    <p class="hint" aria-hidden="true">Tap a planet</p>
   </div>
   <div class="under" id="under"></div>
+  <div class="cta">
+   <div><h2>Hear about new planets first</h2><p class="lede">Launches, new regions and studio news, in your inbox now and then.</p></div>
+   <div class="acts"><a class="btn pri" href="#list">Join the list</a><a class="btn" href="news/">Read Patch Notes</a></div>
+  </div>
  </div>
 </section>
 
@@ -151,7 +157,7 @@ footer svg{width:34px;height:34px}
   <div>
    <h1>About MetaDevWorld</h1>
    <p class="lede">MetaDevWorld is a universe of cozy games, courses and goods for people who build with code. Each project is a planet of its own, and there's always room for one more.</p>
-   <div class="acts"><button class="btn pri" data-go="news">Get studio news</button><a class="btn" href="#" data-out>Instagram ↗</a></div>
+   <div class="acts"><a class="btn pri" href="#list">Join the list</a><a class="btn" href="news/">Read Patch Notes</a><a class="btn" href="#" data-out>Instagram ↗</a></div>
   </div>
  </div>
 </section>
@@ -160,22 +166,15 @@ footer svg{width:34px;height:34px}
  <div class="wrap" style="max-width:640px">
   <h1>Brightloom early access</h1>
   <p class="lede">Members play new regions as they open and help fund the game's next chapters.</p>
-  <form class="form" data-done="You're on the list. We'll email you when early access opens."><label for="je">Email</label><input id="je" type="email" required autocomplete="email" placeholder="you@example.com"><button class="btn pri" type="submit">Get early access</button><p class="msg" role="status"></p></form>
-  <p class="small">Already a member? <a href="#signin">Sign in</a></p>
+  <form class="form" data-signup-soon><label for="je">Email</label><input id="je" type="email" required autocomplete="email" placeholder="you@example.com"><button class="btn pri" type="submit">Get early access</button><p class="msg" role="status"></p></form>
  </div>
 </section>
-<section class="band" id="v-signin" data-view="signin" hidden>
+<section class="band" id="v-list" data-view="list" hidden>
  <div class="wrap" style="max-width:640px">
-  <h1>Sign in to Brightloom</h1>
-  <p class="lede">Enter the email you joined with and we'll send you a sign-in link.</p>
-  <form class="form" data-done="Check your email for a sign-in link."><label for="se">Email</label><input id="se" type="email" required autocomplete="email" placeholder="you@example.com"><button class="btn pri" type="submit">Send link</button><p class="msg" role="status"></p></form>
- </div>
-</section>
-<section class="band" id="v-news" data-view="news" hidden>
- <div class="wrap" style="max-width:640px">
-  <h1>Studio news</h1>
+  <h1>Join the MetaDevWorld list</h1>
   <p class="lede">New planets, new regions and launches, in your inbox now and then.</p>
-  <form class="form" data-done="You're subscribed. Thanks for following along!"><label for="ne">Email</label><input id="ne" type="email" required autocomplete="email" placeholder="you@example.com"><button class="btn pri" type="submit">Subscribe</button><p class="msg" role="status"></p></form>
+  <form class="form" data-signup-soon><label for="le">Email</label><input id="le" type="email" required autocomplete="email" placeholder="you@example.com"><button class="btn pri" type="submit">Join the list</button><p class="msg" role="status"></p></form>
+  <p class="small">Want the week in AI and tech too? <a href="news/">Read Patch Notes</a>.</p>
  </div>
 </section>
 </main>
@@ -446,7 +445,7 @@ var MDW_PROJECTS = [
   { id: 'home', name: 'MetaDevWorld', stat: 'Home base', pill: '#fffafd', x: 500, y: 300, r: 66, aria: 'About MetaDevWorld' },
   { id: 'brightloom', name: 'Brightloom', by: 'A MetaDevWorld game', stat: 'Play free now', pill: '#d4ff00', x: 200, y: 165, r: 58,
     blurb: 'A cozy open world where coding lessons are quests. Two regions are free to play, with more on the way.',
-    acts: [['Play free', 'out'], ['Join early access', '#join'], ['Sign in', '#signin']],
+    acts: [['Play free', 'out'], ['Join early access', '#join'], ['Sign in', 'out']],
     boxes: [['Free to play', ['Brightloom Village', 'Willowbrook Commons']], ['Early access members', ['Play new regions as they open', 'Help fund what comes next']]],
     support: 'Become an early access member and play new regions as they open.', go: ['Join early access', '#join'] },
   { id: 'sparkle', name: 'Sparkle.exe RP', by: 'A MetaDevWorld project', stat: 'Coming soon', pill: '#ffb3dc', x: 800, y: 160, r: 50,
@@ -472,8 +471,8 @@ var MDW_PROJECTS = [
     support: 'Share it with a young learner in your life.', go: ["Play Bun's Garden", 'out'] },
   { id: 'fashion', name: 'SeekWare', by: 'A MetaDevWorld line', stat: 'Coming soon', pill: '#ffc2de', x: 760, y: 625, r: 52,
     blurb: 'Style from across the universe, from letterman jackets to lipstick.',
-    acts: [['Get studio news', '#news']], boxes: [],
-    support: 'Get studio news to hear when it opens.', go: ['Get studio news', '#news'] }
+    acts: [['Join the list', '#list']], boxes: [],
+    support: 'Join the list to hear when it opens.', go: ['Join the list', '#list'] }
 ];
 
 
@@ -521,8 +520,8 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape')closeP();
  const t=e.target;if((e.key==='Enter'||e.key===' ')&&t.classList&&t.classList.contains('pl')){e.preventDefault();openP(t.dataset.id)}
 });
-document.querySelectorAll('.form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('.msg').textContent=f.dataset.done}));
-const views=['world','projects','support','studio','join','signin','news'];
+document.querySelectorAll('form[data-signup-soon]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('.msg').textContent='Sign-ups open soon. Check back here.'}));
+const views=['world','projects','support','studio','join','list'];
 function route(){
  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'world';
  document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);

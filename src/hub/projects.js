@@ -3,7 +3,7 @@ var MDW_PROJECTS = [
   { id: 'home', name: 'MetaDevWorld', stat: 'Home base', pill: '#fffafd', x: 500, y: 300, r: 66, aria: 'About MetaDevWorld' },
   { id: 'brightloom', name: 'Brightloom', by: 'A MetaDevWorld game', stat: 'Play free now', pill: '#d4ff00', x: 200, y: 165, r: 58,
     blurb: 'A cozy open world where coding lessons are quests. Two regions are free to play, with more on the way.',
-    acts: [['Play free', 'out'], ['Join early access', '#join'], ['Sign in', '#signin']],
+    acts: [['Play free', 'out'], ['Join early access', '#join'], ['Sign in', 'out']],
     boxes: [['Free to play', ['Brightloom Village', 'Willowbrook Commons']], ['Early access members', ['Play new regions as they open', 'Help fund what comes next']]],
     support: 'Become an early access member and play new regions as they open.', go: ['Join early access', '#join'] },
   { id: 'sparkle', name: 'Sparkle.exe RP', by: 'A MetaDevWorld project', stat: 'Coming soon', pill: '#ffb3dc', x: 800, y: 160, r: 50,
@@ -29,7 +29,7 @@ var MDW_PROJECTS = [
     support: 'Share it with a young learner in your life.', go: ["Play Bun's Garden", 'out'] },
   { id: 'fashion', name: 'SeekWare', by: 'A MetaDevWorld line', stat: 'Coming soon', pill: '#ffc2de', x: 760, y: 625, r: 52,
     blurb: 'Style from across the universe, from letterman jackets to lipstick.',
-    acts: [['Get studio news', '#news']], boxes: [],
-    support: 'Get studio news to hear when it opens.', go: ['Get studio news', '#news'] }
+    acts: [['Join the list', '#list']], boxes: [],
+    support: 'Join the list to hear when it opens.', go: ['Join the list', '#list'] }
 ];
 if (typeof module !== 'undefined') module.exports = MDW_PROJECTS;

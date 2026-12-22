@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patch Notes, issue 1</title>
+<meta name="description" content="Patch Notes issue 1 from MetaDevWorld: Games you make by describing them, Google&#39;s new speech models, why coding agents forget, and a tiny search ranker to build.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="mast"><div class="wrap"><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt=""><span><b>MetaDevWorld</b> · Patch Notes</span></a>
+<h1>Patch Notes</h1><p class="dek">The week in AI and tech, with one thing to learn and one thing to try from every story.</p><p class="meta">Issue 1 · Monday, December 14, 2026 · News from December 3 to 10 · About 7 minutes</p>
+<div class="term" role="region" aria-label="This week's patches"><div class="bar"><i style="background:#ff4fa3"></i><i style="background:#d4ff00"></i><i style="background:#2fd6d0"></i></div><ol><li><a href="#games">Anyone can describe a game now. Who&#39;s building the builders?</a></li><li><a href="#speech">Google&#39;s new speech models and how to read &quot;word error rate&quot;</a></li><li><a href="#memory">Why coding agents forget, and a new test for fixing it</a></li><li><a href="#video">A free check for AI-made video, and what it can&#39;t tell you</a></li><li><a href="#pace">Most Americans now say AI is moving too fast</a></li><li><a href="#class">An hour of AI for the kids in your life</a></li><li><a href="#quest">Build a tiny search ranker</a></li></ol></div>
+</div></header>
+<main><div class="wrap"><p class="lead">Hi friend. This week had a lot of &quot;make it by describing it&quot;, from games to transcripts. Under each story you&#39;ll find the idea that makes it work, in plain words, and a small thing you can do in under 20 minutes.</p>
+<article id="games"><span class="tag lime">Games</span><h2>Anyone can describe a game now. Who&#39;s building the builders?</h2>
+<p>Astrocade, an app where you make a game by describing it in plain language and then share it, raised another $60 million, TechCrunch reported on December 9. It now has more than 15 million monthly users, up from about 5 million in May, and more than 100,000 people have made games there.</p>
+<p>It isn&#39;t alone. Roblox has started rolling out a Build tool in the US that turns text prompts into basic games, and Google Labs opened Pillowfort on December 3, an experimental browser tool for making 2D and 3D games from an idea, a sketch or a remix of someone else&#39;s game.</p>
+<div class="box learn"><h3>Learn it: the prompt still turns into code</h3><p>These tools don&#39;t skip programming. They write it for you. Google says Pillowfort handles &quot;setup, code, and asset generation,&quot; and it lets you export the whole project as a ZIP file. That means every AI-made game is also a pile of real code you can open, read and change.</p></div>
+<div class="box try"><h3>Try it</h3><p>Pillowfort is open to people 18 and older in the US, India, Japan, Mexico, Nigeria, Pakistan and the Philippines, with a waitlist elsewhere. Make the smallest game you can, export the ZIP, and hunt for the part of the code that moves your player when you press a key.</p></div>
+<p class="src">Sources: <a href="https://techcrunch.com/2026/12/09/sequoia-backed-astrocade-bets-ai-generated-games-can-hook-you-but-roblox-and-google-are-building-rivals/">TechCrunch</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/">Google Labs</a></p>
+</article>
+<article id="speech"><span class="tag cyan">Speech AI</span><h2>Google&#39;s new speech models and how to read &quot;word error rate&quot;</h2>
+<p>On December 10 Google released two speech-to-text models. Gemini Transcribe Live 1 works in real time and is tuned for noisy phone calls in 88 languages. Gemini Transcribe 1 handles recordings up to eight hours long in 93 languages, with a timestamp on every word. Google says both are available now in Google AI Studio and the Gemini API.</p>
+<p>Two limits are worth knowing. Telling up to eight speakers apart only works on recordings under 15 minutes, and each request can include up to 1,000 custom terms, like names or jargon, to help the model spell them right.</p>
+<div class="box learn"><h3>Learn it: word error rate</h3><p>Google reports a 2.2% word error rate for the batch model. Word error rate (WER) counts the mistakes in a transcript and divides by how many words were actually said:</p><div class="formula">WER = (S + D + I) ÷ N</div><p><strong>S</strong> is words swapped for the wrong word, <strong>D</strong> is words dropped, <strong>I</strong> is extra words inserted, and <strong>N</strong> is the number of words spoken. If someone says 200 words and the transcript gets 3 wrong, drops 1 and adds 0, that&#39;s 4 ÷ 200, or 2%. Lower is better, and the number depends heavily on the test audio, which is why the same model can rank differently on different leaderboards.</p></div>
+<div class="box try"><h3>Try it</h3><p>Record one minute of yourself talking with music or a fan running. Transcribe it, then count S, D and I by hand and work out your own WER. You&#39;ll learn more about how the model fails from that minute than from any leaderboard.</p></div>
+<p class="src">Source: <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/">Google</a></p>
+</article>
+<article id="memory"><span class="tag pink">Agents</span><h2>Why coding agents forget, and a new test for fixing it</h2>
+<p>&quot;Coding agents are goldfish,&quot; says a December 9 post on the Hugging Face blog. Each new session starts fresh, so memory tools try to search your old sessions and bring back what you decided. The post introduces recall-eval, a free dataset of 676 questions built from real coding-agent transcripts plus ordinary chats, in English, Chinese and Portuguese.</p>
+<p>The finding: a classic search method does very well on normal chat logs but struggles on coding sessions, which are mostly tool calls and their results. On those, the right answer wasn&#39;t even in the top 30 results for 19% to 33% of the questions.</p>
+<div class="box learn"><h3>Learn it: BM25 and &quot;found at 8&quot;</h3><p><strong>BM25</strong> is a decades-old way to rank text for a search. It scores a document higher when your search words show up in it often, gives more weight to rare words than common ones, and evens things out so long documents don&#39;t win just for being long. <strong>Found at 8</strong> means: for what share of questions was the right message somewhere in the top 8 results? It&#39;s the number that matters when an agent can only read a handful of results.</p></div>
+<div class="box try"><h3>Try it</h3><p>Do this week&#39;s quest at the bottom, where you build the simplest version of this kind of search and watch it miss. If you want the real thing, the dataset ships with a baseline you can run and score with <code>uv run baseline.py</code>.</p></div>
+<p class="src">Source: <a href="https://huggingface.co/blog/recall-eval">Hugging Face</a></p>
+</article>
+<article id="video"><span class="tag ">Media literacy</span><h2>A free check for AI-made video, and what it can&#39;t tell you</h2>
+<p>Synthesia, a company that makes AI video avatars, released a free web tool on December 9 that checks whether a video was made on its platform. No account is needed, and there&#39;s also an API for developers.</p>
+<p>Read the fine print before you trust a result. The tool only recognizes Synthesia&#39;s own marks. A &quot;No Synthesia marks found&quot; result means it probably wasn&#39;t made with Synthesia, not that it wasn&#39;t made with AI.</p>
+<div class="box learn"><h3>Learn it: content credentials vs. watermarks</h3><p><strong>C2PA content credentials</strong> are signed notes attached to a file that record how it was made, like a receipt. They&#39;re easy to read but can be stripped off. An <strong>invisible watermark</strong> is a pattern hidden in the pixels themselves, so it&#39;s harder to remove, but Synthesia notes a watermark alone can&#39;t prove a file is authentic. Synthesia&#39;s tool checks for credentials first and falls back to its watermark.</p></div>
+<div class="box try"><h3>Try it</h3><p>Next time a video in your feed makes you wonder, ask three questions: does it carry content credentials, who would have marked it, and what would a &quot;nothing found&quot; result really prove?</p></div>
+<p class="src">Source: <a href="https://www.synthesia.io/post/synthesia-free-ai-video-detector">Synthesia</a></p>
+</article>
+<article id="pace"><span class="tag ">People and AI</span><h2>Most Americans now say AI is moving too fast</h2>
+<p>In a Pew Research Center survey of 5,273 US adults taken October 12 to 18, 72% said AI is advancing too quickly, up from 63% in February. Only 15% said the pace is about right and 2% said too slowly. Pew published the results on December 9.</p>
+<div class="box learn"><h3>Learn it: read the question, not just the number</h3><p>A survey number only means what its question asked. &quot;Too quickly&quot; here is about how fast AI is advancing, not whether people use it or like it. When you share a stat like this, link the survey so others can check the wording.</p></div>
+<div class="box try"><h3>Try it</h3><p>Ask two people you know whether AI feels too fast, and what would make it feel better. Their answers are a better guide to what to build than any chart.</p></div>
+<p class="src">Source: <a href="https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/">Pew Research Center</a></p>
+</article>
+<article id="class"><span class="tag lime">For the classroom</span><h2>An hour of AI for the kids in your life</h2>
+<p>Many US schools take part in the Hour of AI during Computer Science Education Week in December. It&#39;s a set of free one-hour activities from Code.org where students from kindergarten through high school build something with AI. Whoever leads it, a teacher, a parent or a volunteer, needs no AI experience.</p>
+<div class="box try"><h3>Try it</h3><p>Do &quot;AI for Oceans&quot; with a kid you know, or by yourself. You train a model to tell sea creatures from trash, and you&#39;ll see in a few minutes why the examples you feed a model decide what it learns.</p></div>
+<p class="src">Source: <a href="https://code.org/hourofai">Code.org</a></p>
+</article>
+<article id="quest" class="quest"><span class="tag ">Quest of the week</span><h2>Build a tiny search ranker</h2>
+<p>Memory tools for agents start with search. Here&#39;s the simplest version: count how many of your search words appear in each note, and sort. Type a search and run it.</p>
+<pre id="quest-code-1"><code>const notes = [
+  &quot;Fixed the login bug by clearing the session cookie&quot;,
+  &quot;Player sprite now jumps higher on level two&quot;,
+  &quot;Decided to save progress in localStorage for now&quot;,
+  &quot;Login page loads slowly on mobile&quot;,
+];
+
+function rank(query, docs) {
+  const words = query.toLowerCase().split(/\W+/).filter(Boolean);
+  return docs
+    .map((text) =&gt; {
+      const tokens = text.toLowerCase().split(/\W+/);
+      const score = words.reduce(
+        (sum, w) =&gt; sum + tokens.filter((t) =&gt; t === w).length, 0);
+      return { text, score };
+    })
+    .filter((r) =&gt; r.score &gt; 0)
+    .sort((a, b) =&gt; b.score - a.score);
+}</code></pre><div class="row"><button type="button" class="alt" data-copy="quest-code-1">Copy code</button><p class="msg" role="status"></p></div>
+<div data-demo="ranker" data-query="how do we save progress"></div>
+<div class="box learn"><h3>Your challenge</h3><p>Now search <code>where did we keep saves</code>. Nothing comes back, even though the answer is right there, because &quot;saves&quot; isn&#39;t &quot;save&quot; and &quot;keep&quot; isn&#39;t &quot;save&quot; at all. That gap is exactly what recall-eval measures. Level up: make &quot;saves&quot; match &quot;save&quot; by trimming a trailing &quot;s&quot;, then add a small list of words that mean the same thing.</p></div>
+</article>
+<section class="sub" id="subscribe"><h2>Get Patch Notes every Monday</h2><p>One email a week. Real news, one idea to learn from each story, and a quest to try.</p><form class="row" data-signup-soon><label for="em">Email</label><input type="email" id="em" required autocomplete="email" placeholder="you@example.com"><button type="submit">Subscribe</button></form><p class="msg" role="status"></p></section>
+<nav class="nav" aria-label="More issues"><span></span><a href="../index.html">All issues</a><span></span></nav>
+</div></main>
+<footer><div class="wrap">Patch Notes is a MetaDevWorld newsletter. Every story links to its original source, and we note when a fact is a company's own claim.<br><a href="../../">Back to the MetaDevWorld hub</a> · © 2026 MetaDevWorld</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
