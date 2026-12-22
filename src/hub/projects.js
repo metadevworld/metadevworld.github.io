@@ -2,9 +2,9 @@
 var MDW_PROJECTS = [
   { id: 'home', name: 'MetaDevWorld', stat: 'Home base', pill: '#fffafd', x: 500, y: 300, r: 66, aria: 'About MetaDevWorld' },
   { id: 'brightloom', name: 'Brightloom', by: 'A MetaDevWorld game', stat: 'Play free now', pill: '#d4ff00', x: 200, y: 165, r: 58,
-    blurb: 'A cozy open world where coding lessons are quests. Two regions are free to play, with more on the way.',
-    acts: [['Play free', 'out'], ['Join early access', '#join'], ['Sign in', 'out']],
-    boxes: [['Free to play', ['Brightloom Village', 'Willowbrook Commons']], ['Early access members', ['Play new regions as they open', 'Help fund what comes next']]],
+    blurb: 'A cozy open world where coding lessons are quests. Brightloom Village is free to play, with more regions on the way.',
+    acts: [['Play free', 'brightloom/index.html'], ['Join early access', '#join'], ['Sign in', 'out']],
+    boxes: [['Free to play', ['Brightloom Village']], ['Early access', ['Willowbrook Commons', 'More regions as they open']]],
     support: 'Become an early access member and play new regions as they open.', go: ['Join early access', '#join'] },
   { id: 'sparkle', name: 'Sparkle.exe RP', by: 'A MetaDevWorld project', stat: 'Coming soon', pill: '#ffb3dc', x: 800, y: 160, r: 50,
     blurb: 'A 90s-girl roleplay server for GTA V, with flip phones and quirky characters.',
