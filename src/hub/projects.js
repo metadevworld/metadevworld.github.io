@@ -30,6 +30,10 @@ var MDW_PROJECTS = [
   { id: 'fashion', name: 'SeekWare', by: 'A MetaDevWorld line', stat: 'Coming soon', pill: '#ffc2de', x: 760, y: 625, r: 52,
     blurb: 'Style from across the universe, from letterman jackets to lipstick.',
     acts: [['Join the list', '#list']], boxes: [],
-    support: 'Join the list to hear when it opens.', go: ['Join the list', '#list'] }
+    support: 'Join the list to hear when it opens.', go: ['Join the list', '#list'] },
+  { id: 'news', name: 'Patch Notes', by: 'MetaDevWorld news', stat: 'Every Monday', pill: '#ffc2de', x: 500, y: 92, r: 42,
+    blurb: 'The week in AI and tech, with one thing to learn and one thing to try from every story.',
+    acts: [['Read Patch Notes', 'news/'], ['Get it every Monday', 'news/#subscribe']], boxes: [],
+    support: 'Read it, share it, and subscribe to get it every Monday.', go: ['Read Patch Notes', 'news/'] }
 ];
 if (typeof module !== 'undefined') module.exports = MDW_PROJECTS;

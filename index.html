@@ -310,8 +310,19 @@ var MDW_ART = (function () {
     fdio: { base: '#fffafd', shade: '#ffd6ea', hi: '#ffffff', ring: null },
     kk: { base: '#b9f3ef', shade: '#86e3dd', hi: '#ecfffd', ring: null },
     fashion: { base: '#ffb3dc', shade: '#ff86c4', hi: '#ffe8f4', ring: '#d4ff00', art: true },
-    tykes: { base: '#fffafd', shade: '#2a103022', hi: '#ffffff', ring: null }
+    tykes: { base: '#fffafd', shade: '#2a103022', hi: '#ffffff', ring: null },
+    news: { base: '#d4ff00', shade: '#afd600', hi: '#f6ffcc', ring: null }
   };
+  /* Patch Notes: the pink satellite from the approved concept (drawn for a planet of radius 70). */
+  function satellite() {
+    return '<path d="M-26 -30 A40 40 0 0 1 26 -30" fill="none" stroke="#ff4fa3" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M-15 -19 A24 24 0 0 1 15 -19" fill="none" stroke="#ff4fa3" stroke-width="5" stroke-linecap="round"/>' +
+      '<rect x="-46" y="-8" width="26" height="18" rx="3" fill="#2fd6d0" ' + so + '/><rect x="20" y="-8" width="26" height="18" rx="3" fill="#2fd6d0" ' + so + '/>' +
+      '<path d="M-20 1 H-12 M12 1 H20" stroke="' + INK + '" stroke-width="4.5"/>' +
+      '<rect x="-12" y="-12" width="24" height="26" rx="6" fill="#ff4fa3" ' + so + '/>' +
+      '<path d="M0 -12 V-20" stroke="' + INK + '" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<circle cy="-22" r="4" fill="#fffafd" stroke="' + INK + '" stroke-width="3"/><circle cy="1" r="4" fill="#fffafd"/>';
+  }
 
   var ICONS = (typeof MDW_ICONS !== 'undefined') ? MDW_ICONS : (typeof require === 'function' ? require('./icons.gen.js') : {});
   var uid = 0;
@@ -386,6 +397,10 @@ var MDW_ART = (function () {
     if (id === 'kk') {
       var s4 = r / 48;
       top = onTop(r, 0, s4, bits.shop()) + (opts.small ? '' : '<path class="twinkle" transform="translate(' + f(r * 0.95) + ' ' + f(-r * 0.95) + ') rotate(-12)" d="M0 8 C-14-2 -8-14 0-7 C8-14 14-2 0 8Z" fill="#ff4fa3" ' + so + '/>');
+    }
+    if (id === 'news') {
+      var k7 = r / 70;
+      extra += '<g transform="translate(' + f(0.83 * r) + ' ' + f(-0.8 * r) + ') rotate(-30) scale(' + f(k7) + ')">' + satellite() + '</g>';
     }
     return { defs: defs, svg: back + body(r, c, inner) + mid + front + top + extra };
   }
@@ -472,7 +487,11 @@ var MDW_PROJECTS = [
   { id: 'fashion', name: 'SeekWare', by: 'A MetaDevWorld line', stat: 'Coming soon', pill: '#ffc2de', x: 760, y: 625, r: 52,
     blurb: 'Style from across the universe, from letterman jackets to lipstick.',
     acts: [['Join the list', '#list']], boxes: [],
-    support: 'Join the list to hear when it opens.', go: ['Join the list', '#list'] }
+    support: 'Join the list to hear when it opens.', go: ['Join the list', '#list'] },
+  { id: 'news', name: 'Patch Notes', by: 'MetaDevWorld news', stat: 'Every Monday', pill: '#ffc2de', x: 500, y: 92, r: 42,
+    blurb: 'The week in AI and tech, with one thing to learn and one thing to try from every story.',
+    acts: [['Read Patch Notes', 'news/'], ['Get it every Monday', 'news/#subscribe']], boxes: [],
+    support: 'Read it, share it, and subscribe to get it every Monday.', go: ['Read Patch Notes', 'news/'] }
 ];
 
 
@@ -482,7 +501,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const act=(a,pri)=>a[1]==='out'?`<a class="btn ${pri?'pri':''}" href="#" data-out>${esc(a[0])} ↗</a>`:`<a class="btn ${pri?'pri':''}" href="${a[1]}">${esc(a[0])}</a>`;
 // the universe: a wide layout, and a tall one for phones
-const PHONE={fs:23,home:[210,140,56],brightloom:[108,375,46],sparkle:[318,370,40],ffccbc:[108,615,42],tykes:[318,615,42],fdio:[108,860,42],kk:[318,860,40],fashion:[210,1110,42],
+const PHONE={fs:23,home:[210,140,56],brightloom:[108,375,46],sparkle:[318,370,40],ffccbc:[108,615,42],tykes:[318,615,42],fdio:[108,860,42],kk:[318,860,40],fashion:[108,1110,42],news:[318,1110,40],
  sp:[[40,40,10,'#d4ff00'],[380,50,9,'#2fd6d0'],[30,250,8,'#ff4fa3'],[395,250,10,'#d4ff00'],[212,500,8,'#2fd6d0'],[212,745,9,'#d4ff00'],[30,1000,9,'#ff4fa3'],[392,1010,9,'#2fd6d0'],[60,1230,8,'#d4ff00'],[370,1235,8,'#ff4fa3']],
  dots:[[120,60],[300,90],[60,480],[360,500],[150,740],[290,980],[40,1150],[380,1150],[210,1240]]};
 const map=$('#map');let mode='';

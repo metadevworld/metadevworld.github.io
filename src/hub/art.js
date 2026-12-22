@@ -123,8 +123,19 @@ var MDW_ART = (function () {
     fdio: { base: '#fffafd', shade: '#ffd6ea', hi: '#ffffff', ring: null },
     kk: { base: '#b9f3ef', shade: '#86e3dd', hi: '#ecfffd', ring: null },
     fashion: { base: '#ffb3dc', shade: '#ff86c4', hi: '#ffe8f4', ring: '#d4ff00', art: true },
-    tykes: { base: '#fffafd', shade: '#2a103022', hi: '#ffffff', ring: null }
+    tykes: { base: '#fffafd', shade: '#2a103022', hi: '#ffffff', ring: null },
+    news: { base: '#d4ff00', shade: '#afd600', hi: '#f6ffcc', ring: null }
   };
+  /* Patch Notes: the pink satellite from the approved concept (drawn for a planet of radius 70). */
+  function satellite() {
+    return '<path d="M-26 -30 A40 40 0 0 1 26 -30" fill="none" stroke="#ff4fa3" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M-15 -19 A24 24 0 0 1 15 -19" fill="none" stroke="#ff4fa3" stroke-width="5" stroke-linecap="round"/>' +
+      '<rect x="-46" y="-8" width="26" height="18" rx="3" fill="#2fd6d0" ' + so + '/><rect x="20" y="-8" width="26" height="18" rx="3" fill="#2fd6d0" ' + so + '/>' +
+      '<path d="M-20 1 H-12 M12 1 H20" stroke="' + INK + '" stroke-width="4.5"/>' +
+      '<rect x="-12" y="-12" width="24" height="26" rx="6" fill="#ff4fa3" ' + so + '/>' +
+      '<path d="M0 -12 V-20" stroke="' + INK + '" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<circle cy="-22" r="4" fill="#fffafd" stroke="' + INK + '" stroke-width="3"/><circle cy="1" r="4" fill="#fffafd"/>';
+  }
 
   var ICONS = (typeof MDW_ICONS !== 'undefined') ? MDW_ICONS : (typeof require === 'function' ? require('./icons.gen.js') : {});
   var uid = 0;
@@ -199,6 +210,10 @@ var MDW_ART = (function () {
     if (id === 'kk') {
       var s4 = r / 48;
       top = onTop(r, 0, s4, bits.shop()) + (opts.small ? '' : '<path class="twinkle" transform="translate(' + f(r * 0.95) + ' ' + f(-r * 0.95) + ') rotate(-12)" d="M0 8 C-14-2 -8-14 0-7 C8-14 14-2 0 8Z" fill="#ff4fa3" ' + so + '/>');
+    }
+    if (id === 'news') {
+      var k7 = r / 70;
+      extra += '<g transform="translate(' + f(0.83 * r) + ' ' + f(-0.8 * r) + ') rotate(-30) scale(' + f(k7) + ')">' + satellite() + '</g>';
     }
     return { defs: defs, svg: back + body(r, c, inner) + mid + front + top + extra };
   }

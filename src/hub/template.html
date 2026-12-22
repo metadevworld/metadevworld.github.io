@@ -192,7 +192,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const act=(a,pri)=>a[1]==='out'?`<a class="btn ${pri?'pri':''}" href="#" data-out>${esc(a[0])} ↗</a>`:`<a class="btn ${pri?'pri':''}" href="${a[1]}">${esc(a[0])}</a>`;
 // the universe: a wide layout, and a tall one for phones
-const PHONE={fs:23,home:[210,140,56],brightloom:[108,375,46],sparkle:[318,370,40],ffccbc:[108,615,42],tykes:[318,615,42],fdio:[108,860,42],kk:[318,860,40],fashion:[210,1110,42],
+const PHONE={fs:23,home:[210,140,56],brightloom:[108,375,46],sparkle:[318,370,40],ffccbc:[108,615,42],tykes:[318,615,42],fdio:[108,860,42],kk:[318,860,40],fashion:[108,1110,42],news:[318,1110,40],
  sp:[[40,40,10,'#d4ff00'],[380,50,9,'#2fd6d0'],[30,250,8,'#ff4fa3'],[395,250,10,'#d4ff00'],[212,500,8,'#2fd6d0'],[212,745,9,'#d4ff00'],[30,1000,9,'#ff4fa3'],[392,1010,9,'#2fd6d0'],[60,1230,8,'#d4ff00'],[370,1235,8,'#ff4fa3']],
  dots:[[120,60],[300,90],[60,480],[360,500],[150,740],[290,980],[40,1150],[380,1150],[210,1240]]};
 const map=$('#map');let mode='';
