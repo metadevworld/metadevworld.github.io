@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetaDevWorld is coming soon</title>
+<meta name="description" content="MetaDevWorld, a little universe of games, learning and style, is coming soon.">
+<link rel="icon" href="assets/metadevworld-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff4fa3;--cyan:#2fd6d0;--lime:#d4ff00;--ink:#2a1030;--cream:#fffafd;--blush:#ffe9f4;--mint:#d6f7f4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;background:linear-gradient(180deg,var(--blush) 0%,#ffd6ea 55%,var(--mint) 100%);overflow-x:clip}
+main{min-height:100%;display:grid;place-items:center;padding:clamp(28px,6vw,64px) 18px;position:relative}
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.sky i{position:absolute;width:var(--s);height:var(--s);background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(2px 2px 0 var(--ink))}
+.sky b{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--pink);opacity:.35}
+.card{position:relative;width:min(100%,760px);text-align:center}
+.planet{width:clamp(150px,34vw,230px);height:auto;display:block;margin:0 auto -6px;animation:bob 5s ease-in-out infinite}
+.lockup{width:min(100%,460px);height:auto;display:block;margin:8px auto 0}
+h1{font:700 clamp(34px,7vw,58px)/1.05 Fredoka,Nunito,sans-serif;margin:18px 0 8px}
+h1 em{font-style:normal;color:var(--pink)}
+.lede{font-size:clamp(17px,2.4vw,20px);margin:0 auto 26px;max-width:30em}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,18px);margin:0 auto;max-width:620px}
+.tile{background:var(--cream);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:clamp(12px,2.4vw,20px) 6px clamp(10px,2vw,16px)}
+.tile:nth-child(1){background:var(--pink);color:var(--cream)}
+.tile:nth-child(2){background:var(--cyan)}
+.tile:nth-child(3){background:var(--lime)}
+.num{display:block;font:700 clamp(34px,8vw,64px)/1 Fredoka,Nunito,sans-serif;font-variant-numeric:tabular-nums}
+.lab{display:block;margin-top:6px;font:700 clamp(11px,1.6vw,13px) "JetBrains Mono",ui-monospace,monospace;letter-spacing:.02em}
+.when{margin:22px 0 0;font-weight:800}
+.when span{background:var(--cream);border:2.5px solid var(--ink);border-radius:999px;padding:6px 14px;display:inline-block}
+.open h1 em{color:var(--ink);background:var(--lime);padding:0 .18em;border-radius:12px;border:3px solid var(--ink)}
+footer{position:relative;text-align:center;padding:0 16px 24px;font-size:14px}
+[hidden]{display:none!important}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){.planet{animation:none}}
+@media (max-width:460px){.clock{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+ <i style="--s:22px;--c:var(--lime);left:7%;top:9%"></i><i style="--s:16px;--c:var(--cyan);left:86%;top:12%"></i>
+ <i style="--s:18px;--c:var(--pink);left:12%;top:74%"></i><i style="--s:24px;--c:var(--lime);left:90%;top:68%"></i>
+ <i style="--s:14px;--c:var(--cyan);left:48%;top:4%"></i><i style="--s:15px;--c:var(--pink);left:72%;top:88%"></i>
+ <b style="left:25%;top:20%"></b><b style="left:66%;top:28%"></b><b style="left:30%;top:90%"></b><b style="left:80%;top:44%"></b><b style="left:5%;top:45%"></b>
+</div>
+<main>
+ <section class="card" id="card" aria-labelledby="title">
+  <img class="planet" src="assets/metadevworld-icon.svg" alt="">
+  <img class="lockup" src="assets/metadevworld-lockup.svg" alt="MetaDevWorld">
+  <h1 id="title">A whole universe is <em>coming soon</em></h1>
+  <p class="lede" id="lede">Games, learning and style, each on a planet of its own. Get ready to land.</p>
+  <div class="clock" id="clock" role="timer" aria-live="off" hidden>
+   <div class="tile"><span class="num" id="d">0</span><span class="lab">days</span></div>
+   <div class="tile"><span class="num" id="h">00</span><span class="lab">hours</span></div>
+   <div class="tile"><span class="num" id="m">00</span><span class="lab">minutes</span></div>
+   <div class="tile"><span class="num" id="s">00</span><span class="lab">seconds</span></div>
+  </div>
+  <p class="when" id="when" hidden><span></span></p>
+ </section>
+</main>
+<footer>© MetaDevWorld</footer>
+<script>
+{
+/* LAUNCH TIME: the one setting. Use the date and time with its offset from UTC.
+   Detroit in winter is -05:00, for example '2027-01-01T12:00:00-05:00' for noon on Jan 1.
+   Leave it empty ('') and the page just says coming soon, with no countdown. */
+const LAUNCH = '2026-12-24T00:00:00-05:00';
+
+const $ = id => document.getElementById(id);
+const target = LAUNCH ? new Date(LAUNCH) : null;
+const pad = n => String(n).padStart(2, '0');
+function open() {
+  document.body.classList.add('open');
+  $('clock').hidden = true; $('when').hidden = true;
+  $('title').innerHTML = 'MetaDevWorld is <em>open</em>';
+  $('lede').textContent = 'Refresh the page to step inside.';
+}
+if (target && !isNaN(target)) {
+  $('clock').hidden = false; $('when').hidden = false;
+  $('when').firstChild.textContent = 'Landing ' + target.toLocaleString(undefined, { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+  const tick = () => {
+    const left = target - Date.now();
+    if (left <= 0) { open(); clearInterval(timer); return; }
+    const s = Math.floor(left / 1000);
+    $('d').textContent = Math.floor(s / 86400);
+    $('h').textContent = pad(Math.floor(s / 3600) % 24);
+    $('m').textContent = pad(Math.floor(s / 60) % 60);
+    $('s').textContent = pad(s % 60);
+  };
+  const timer = setInterval(tick, 1000); tick();
+}
+}
+</script>
+</body>
+</html>
