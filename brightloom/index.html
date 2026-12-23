@@ -2022,6 +2022,23 @@ else root.BL_STORY = API;
 
 </script>
 <script>window.BL_SENSEI_PLACE = { place: 'window', locked: false };</script>
+<script>window.BL_DEMO_SETTINGS = {"join":"../index.html?from=brightloom-demo#join","newTab":false};</script>
+<script>
+/* The free demo's settings. While this file is on the page, Willowbrook Commons is locked: the start screen and the
+   travel post show it with a Join early access link, and finishing the last quest shows an end card.
+   tools/build.mjs leaves this file out to make the full game (dist/full-game.html), with every region open.
+   tools/build-demo.mjs sets BL_DEMO_SETTINGS first to change where Join early access goes. */
+(function (root) {
+  'use strict';
+  var s = root.BL_DEMO_SETTINGS || {};
+  root.BL_DEMO = {
+    join: s.join || 'https://metadevworld.com/?from=brightloom-demo#join',
+    newTab: s.newTab !== false,
+    locked: [{ id: 'willowbrook', name: 'Willowbrook Commons', kicker: 'A riverside market town', blurb: 'A riverside market town with ten new neighbors to help.' }]
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <script>
 /* Sensei, Brightloom's built-in guide: a 64x64 pixel portrait drawn in code, no image files.
    This file only draws her. game.js decides where she sits and what she says. */
@@ -2140,7 +2157,6 @@ root.BL_SENSEI = { AV: AV, frame: get, paintIcon: paintIcon, paintCut: paintCut,
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
-<script>window.BL_DEMO = {"join":"../index.html?from=brightloom-demo#join","newTab":false,"locked":[{"id":"willowbrook","name":"Willowbrook Commons","kicker":"A riverside market town","blurb":"A riverside market town with ten new neighbors to help."}]};</script>
 <script>
 /* Brightloom. The world, the neighbors, the editor and the lessons.
    Region one's quests live in quests.js. Other regions are built by story.js from an imported curriculum.
@@ -2154,11 +2170,15 @@ const REGION_DEFS = [{ id: 'village', name: 'Brightloom Village', kicker: 'Regio
   .concat(STORY ? STORY.REGIONS.filter(r => STORY.findCurriculum(r.curriculum)).map(r => Object.assign({}, r, {
     name: STORY.THEMES[r.theme].name, kicker: STORY.THEMES[r.theme].kicker,
     blurb: STORY.findCurriculum(r.curriculum).lessons.length + ' lessons. ' + r.credit })) : []);
-/* The free demo (tools/build-demo.mjs) sets window.BL_DEMO. Its locked regions show in the start screen picker and at
-   the travel post with a Join early access link, and finishing the last quest shows an end card. Without BL_DEMO
-   the game is unchanged. */
+/* The free demo (src/demo.js) sets window.BL_DEMO. Its locked regions show in the start screen picker and at the
+   travel post with a Join early access link, even when their lessons are on the page, and can't be entered any way:
+   not from the picker, the travel post, a saved region or the address. Finishing the last quest shows an end card.
+   Without BL_DEMO (the full game, dist/full-game.html) every region is open. */
 const DEMO = window.BL_DEMO || null;
-if (DEMO) (DEMO.locked || []).forEach(r => { if (!REGION_DEFS.some(x => x.id === r.id)) REGION_DEFS.push(Object.assign({ access: 'early' }, r, { locked: true })); });
+if (DEMO) (DEMO.locked || []).forEach(r => {
+  const lock = Object.assign({ access: 'early' }, r, { locked: true }), i = REGION_DEFS.findIndex(x => x.id === r.id);
+  if (i >= 0) REGION_DEFS[i] = lock; else REGION_DEFS.push(lock);
+});
 const hashArgs = (location.hash || '').replace(/^#/, '').split('&').reduce((o, kv) => { const [k, v] = kv.split('='); if (k) o[k] = v === undefined ? true : decodeURIComponent(v); return o; }, {});
 let regionId = hashArgs.region;
 if (!regionId) { try { regionId = localStorage.getItem(REGION_KEY); } catch (e) { /* storage unavailable */ } }
