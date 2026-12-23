@@ -1,7 +1,7 @@
 # Patch Notes (MetaDevWorld newsletter), working site
 
 ## Preview it on your computer
-From the repo folder, run `npm start` and open http://localhost:8000/news/index.html.
+From the repo folder, run `npm run dev` and open http://localhost:8000/news/index.html.
 
 ## Add an issue
 Each issue is one markdown file in issues/, named by its number (001.md, 002.md, ...). Chat or anyone else can write one; it only has to follow the template.
