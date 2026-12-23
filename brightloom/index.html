@@ -239,6 +239,11 @@ code, .mono { font-family: var(--f-code); font-size: .92em; }
 .region-opt .tag.locked { color: #8a5a00; background: #fff1d6; }
 .region-lock { font-size: 13.5px; }
 .region-lock a { color: #6f55d9; font-weight: 700; }
+/* free demo end card */
+.demo-cta { margin-top: 14px; padding: 14px; border: 2px dashed currentColor; border-radius: 14px; text-align: center; }
+.demo-cta h4 { margin: 0 0 6px; }
+.demo-cta p { margin: 0 0 10px; }
+a.btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
 .region-opt .tag { justify-self: start; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #178f86; background: #e6fbf6; border-radius: 999px; padding: 1px 8px; }
 /* imported lessons */
 .lesson .read { display: grid; gap: 10px; font-size: 15px; line-height: 1.55; }
@@ -311,7 +316,6 @@ code, .mono { font-family: var(--f-code); font-size: .92em; }
 /* bottom placement sits bottom-left, so the controls hint moves over beside her */
 body.sc-on .hint-line { left: calc(max(10px, env(safe-area-inset-left, 0px)) + 222px); }
 
-.demo-cta{margin-top:14px;padding:14px;border:2px dashed currentColor;border-radius:14px;text-align:center}.demo-cta h4{margin:0 0 6px}.demo-cta p{margin:0 0 10px}a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -1920,13 +1924,9 @@ const THEMES = {
   }
 };
 
-/* Which curricula become regions, under which theme, and who can play each one.
-   access: 'free' (ships with the game for everyone), 'game' (comes with buying Brightloom)
-   or 'member' (members and Founders). A region with no access set counts as paid. Change it here to move a region;
-   nothing else needs editing.
-   Brightloom Village is the free demo region and isn't listed here. */
+/* Which curricula become regions, under which theme. Free or paid lives here too. */
 const REGIONS = [
-  { id: 'willowbrook', curriculum: 'fcc-basic-javascript', theme: 'willowbrook', access: 'game',
+  { id: 'willowbrook', curriculum: 'fcc-basic-javascript', theme: 'willowbrook', access: 'free',
     credit: 'Lessons adapted from freeCodeCamp’s open curriculum (Basic JavaScript).' }
 ];
 
@@ -2021,74 +2021,6 @@ else root.BL_STORY = API;
 })(this);
 
 </script>
-<script>window.BL_MEMBERS_API = "";</script>
-<script>
-/* Brightloom early access. Adds members-only regions to the game.
-   Runs after story.js and before game.js. On load it registers what the last visit cached, so the
-   game can build a paid region without waiting. Then it asks the site's /api for the current
-   list and, for members, downloads the lessons they have unlocked. The lessons never ship in this file.
-   With no /api (a file on disk, or a copy with no server) it does nothing and the game stays free-only. */
-(function (root) {
-'use strict';
-const KEY = 'brightloom-members', WEEK = 7 * 24 * 3600 * 1000;
-const STORY = root.BL_STORY;
-const API = root.BL_MEMBERS_API !== undefined ? root.BL_MEMBERS_API : 'api/';
-
-function load() {
-  try { const c = JSON.parse(root.localStorage.getItem(KEY) || 'null'); if (c && c.x > Date.now()) return c; } catch (e) { /* storage unavailable */ }
-  return { regions: [], curricula: {}, x: 0 };
-}
-function store(c) { try { root.localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) { /* storage full or off: the next visit asks again */ } }
-
-/* What the game reads. unlocked: full region defs it can build. locked: names and blurbs only. */
-const STATE = root.BL_MEMBERS = { unlocked: [], locked: [], signedIn: false, ready: false };
-function apply(c) {
-  STATE.unlocked = []; STATE.locked = [];
-  root.BL_CURRICULA = (root.BL_CURRICULA || []).filter(cur => !cur.__members);
-  (c.regions || []).forEach(r => {
-    const cur = r.unlocked && c.curricula[r.id];
-    if (cur && (!STORY || !STORY.validate(cur).length)) {
-      root.BL_CURRICULA.push(Object.assign({}, cur, { __members: true }));
-      STATE.unlocked.push({ id: r.id, curriculum: cur.id, theme: r.theme, access: 'members', name: r.name, kicker: r.kicker, blurb: r.blurb, credit: r.credit || '', requires: r.requires === 'game' ? 'game' : 'member' });
-    } else STATE.locked.push({ id: r.id, access: 'members', locked: true, name: r.name, kicker: r.kicker, blurb: r.blurb, requires: r.requires === 'game' ? 'game' : 'member' });
-  });
-  STATE.signedIn = !!c.signedIn;
-}
-const sig = () => JSON.stringify([STATE.unlocked.map(r => r.id), STATE.locked.map(r => r.id)]);
-
-apply(load());
-
-async function getJson(url) {
-  const r = await fetch(url, { credentials: 'same-origin', headers: { accept: 'application/json' } });
-  if (!r.ok) { const e = new Error('http ' + r.status); e.status = r.status; throw e; }
-  return r.json();
-}
-async function refresh() {
-  if (!API || !/^https?:$/.test(root.location.protocol) || typeof fetch !== 'function') return;
-  const before = sig(), old = load();
-  let list;
-  try { list = await getJson(API + 'regions'); } catch (e) { return; } /* no server here, or it's down: keep the cache */
-  const c = { regions: [], curricula: {}, signedIn: false, x: Date.now() + WEEK };
-  for (const r of list.regions || []) {
-    if (r.unlocked) {
-      c.signedIn = true;
-      let cur = old.curricula[r.id];
-      try { cur = (await getJson(API + 'region?id=' + encodeURIComponent(r.id))).curriculum; } catch (e) { if (e.status) cur = null; }
-      if (cur) c.curricula[r.id] = cur; else r.unlocked = false;
-    }
-    c.regions.push(r);
-  }
-  store(c); apply(c); STATE.ready = true;
-  root.dispatchEvent(new CustomEvent('bl-members', { detail: { changed: sig() !== before } }));
-}
-STATE.refresh = refresh;
-STATE.forget = () => { store({ regions: [], curricula: {}, x: 0 }); apply({ regions: [], curricula: {} }); };
-if (root.document && root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', refresh);
-else setTimeout(refresh, 0);
-})(typeof window !== 'undefined' ? window : globalThis);
-
-</script>
-<script>window.BL_MEMBERS.locked.push({ id: "willowbrook", access: "members", locked: true, requires: "member", name: "Willowbrook Commons", kicker: "A riverside market town", blurb: "A riverside market town with ten new neighbors to help." });</script>
 <script>window.BL_SENSEI_PLACE = { place: 'window', locked: false };</script>
 <script>
 /* Sensei: Jeseekia's MetaDevGirl pixel avatar, as Brightloom's built-in guide.
@@ -2209,6 +2141,7 @@ root.BL_SENSEI = { AV: AV, frame: get, paintIcon: paintIcon, paintCut: paintCut,
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
+<script>window.BL_DEMO = {"join":"../index.html?from=brightloom-demo#join","newTab":false,"locked":[{"id":"willowbrook","name":"Willowbrook Commons","kicker":"A riverside market town","blurb":"A riverside market town with ten new neighbors to help."}]};</script>
 <script>
 /* Brightloom. The world, the neighbors, the editor and the lessons.
    Region one's quests live in quests.js. Other regions are built by story.js from an imported curriculum.
@@ -2218,23 +2151,17 @@ root.BL_SENSEI = { AV: AV, frame: get, paintIcon: paintIcon, paintCut: paintCut,
 
 /* ---------------- region ---------------- */
 const STORY = window.BL_STORY, REGION_KEY = 'brightloom-region';
-/* Members-only regions come from members.js: unlocked ones carry their lessons, locked ones only a name and blurb. */
-const MEMBERS = window.BL_MEMBERS;
-function regionDefs() {
-  const lessons = r => STORY.findCurriculum(r.curriculum).lessons.length + ' lessons. ';
-  /* Curriculum regions whose lessons are in this copy of the game. Paid ones are only here in a full build;
-     on the public site their lessons arrive through members.js once a purchase unlocks them. */
-  const free = STORY ? STORY.REGIONS.filter(r => STORY.findCurriculum(r.curriculum)).map(r => Object.assign({}, r, {
-    name: STORY.THEMES[r.theme].name, kicker: STORY.THEMES[r.theme].kicker, blurb: lessons(r) + r.credit,
-    access: r.access === 'free' ? 'free' : 'members', requires: r.access === 'member' ? 'member' : 'game' })) : [];
-  const unlocked = STORY && MEMBERS ? MEMBERS.unlocked.filter(r => STORY.findCurriculum(r.curriculum)).map(r => Object.assign({}, r, { blurb: lessons(r) + r.blurb })) : [];
-  return [{ id: 'village', name: 'Brightloom Village', kicker: 'Region one', access: 'free', blurb: 'Fourteen quests from your first return to loops over lists.' }]
-    .concat(free, unlocked, MEMBERS ? MEMBERS.locked : []).filter((r, i, all) => all.findIndex(x => x.id === r.id) === i);
-}
-const REGION_DEFS = regionDefs();
+const REGION_DEFS = [{ id: 'village', name: 'Brightloom Village', kicker: 'Region one', access: 'free', blurb: 'Fourteen quests from your first return to loops over lists.' }]
+  .concat(STORY ? STORY.REGIONS.filter(r => STORY.findCurriculum(r.curriculum)).map(r => Object.assign({}, r, {
+    name: STORY.THEMES[r.theme].name, kicker: STORY.THEMES[r.theme].kicker,
+    blurb: STORY.findCurriculum(r.curriculum).lessons.length + ' lessons. ' + r.credit })) : []);
+/* The free demo (tools/build-demo.mjs) sets window.BL_DEMO. Its locked regions show in the start screen picker and at
+   the travel post with a Join early access link, and finishing the last quest shows an end card. Without BL_DEMO
+   the game is unchanged. */
+const DEMO = window.BL_DEMO || null;
+if (DEMO) (DEMO.locked || []).forEach(r => { if (!REGION_DEFS.some(x => x.id === r.id)) REGION_DEFS.push(Object.assign({ access: 'early' }, r, { locked: true })); });
 const hashArgs = (location.hash || '').replace(/^#/, '').split('&').reduce((o, kv) => { const [k, v] = kv.split('='); if (k) o[k] = v === undefined ? true : decodeURIComponent(v); return o; }, {});
 let regionId = hashArgs.region;
-const askedRegion = hashArgs.region;
 if (!regionId) { try { regionId = localStorage.getItem(REGION_KEY); } catch (e) { /* storage unavailable */ } }
 if (!REGION_DEFS.some(r => r.id === regionId && !r.locked)) regionId = 'village';
 let GEN = null;
@@ -3058,9 +2985,18 @@ function openTravel() {
   pc.setTransform(1, 0, 0, 1, 0, 0); pc.clearRect(0, 0, 128, 128); pc.setTransform(3, 0, 0, 3, 16, 14); drawTravelPost(pc, 0, 0);
   openPanel('dialog');
 }
-const EARLY_ACCESS = "../index.html?from=brightloom-demo#join";
-/* Early access sign-up lives on the MetaDevWorld site; a link opens it outside the game. */
-function joinLink(cls) { const a = el('a', 'btn' + (cls ? ' ' + cls : '')); a.href = EARLY_ACCESS; a.textContent = 'Join early access'; return a; }
+/* Demo only: a link to the early access sign-up, and the box a locked region opens. */
+function joinLink(cls) {
+  const a = el('a', 'btn' + (cls ? ' ' + cls : '')); a.href = DEMO.join;
+  if (DEMO.newTab) { a.target = '_blank'; a.rel = 'noopener'; }
+  a.textContent = 'Join early access'; return a;
+}
+function openLocked(r) {
+  dlgName.textContent = 'Early access';
+  dlgText.textContent = r.name + ' opens with early access. ' + (r.blurb ? r.blurb + ' ' : '') + 'Join early access to hear when it opens.';
+  dlgActions.replaceChildren(joinLink('primary'), btn('Not now', '', () => closePanel('dialog')));
+  openPanel('dialog');
+}
 function demoCta() {
   const box = el('div', 'demo-cta');
   box.append(el('h4', '', 'You finished the Brightloom demo!'));
@@ -3068,20 +3004,10 @@ function demoCta() {
   const row = el('div', 'row'); row.style.justifyContent = 'center'; row.append(joinLink('primary')); box.append(row);
   return box;
 }
-function openLocked(r) {
-  const game = r.requires === 'game';
-  dlgName.textContent = 'Early access';
-  dlgText.textContent = r.name + ' opens with early access. ' + (r.blurb ? r.blurb + ' ' : '') + 'Join early access to hear when it opens.';
-  dlgActions.replaceChildren(
-    joinLink('primary'),
-    btn('Not now', '', () => closePanel('dialog')));
-  openPanel('dialog');
-}
 function travelTo(id) {
   if (id === regionId) return;
   const def = REGION_DEFS.find(r => r.id === id);
-  if (!def) return;
-  if (def.locked) { openLocked(def); return; }
+  if (def && def.locked) { openLocked(def); return; }
   if (GEN) state.pos[regionId] = { x: player.x, y: player.y }; else { state.px = player.x; state.py = player.y; }
   save();
   try { localStorage.setItem(REGION_KEY, id); } catch (e) { /* storage unavailable: the address carries the choice */ }
@@ -3241,9 +3167,9 @@ function onPass(q, rows) {
   const sameNpc = GEN && next && next.npc === q.npc;
   nl.textContent = sameNpc ? 'Next: step ' + next.step + ' of ' + next.steps + ', ' + next.title + '.'
     : next ? 'Next: ' + NPCS[next.npc].name + ' at ' + placeName(next) + '.'
-    : GEN ? 'That’s every lesson in ' + GEN.name + '. The whole commons is buzzing!' : 'That’s every quest in the demo. Brightloom is glowing!';
+    : GEN ? 'That’s every lesson in ' + GEN.name + '. The whole commons is buzzing!' : 'That’s every quest in ' + (DEMO ? 'the demo' : 'region one') + '. Brightloom is glowing!';
   wrap.append(nl);
-  if (R1 && !next) wrap.append(demoCta());
+  if (DEMO && !GEN && !next) wrap.append(demoCta());
   const row = el('div', 'row'); row.style.justifyContent = 'center';
   if (sameNpc) row.append(btn('Next step', 'primary', () => { state.started[next.id] = true; save(); renderHud(); openEditor(next); }));
   if (q.reward && state.look[q.reward.slot] !== q.reward.key) row.append(btn('Wear the ' + q.reward.label.toLowerCase(), 'primary', () => { wear(q.reward.slot, q.reward.key); closePanel('editor'); }));
@@ -3256,7 +3182,7 @@ function onPass(q, rows) {
   if (GEN) { const f = FOCUS[q.id]; if (f) sparkle(f[0] * TILE, f[1] * TILE, q.last ? 26 : 10); }
   if (q.id === 'bridge') toast('The bridge is open. The south bank is yours to explore.', '', 2600);
   if (q.id === 'lostfound') toast('Wren is waiting on the festival green', '', 2600);
-  if (q.id === 'lanterns') { toast('Demo complete!', 'xp', 2600); LANTERNS.forEach(L => sparkle(L.x + 5, L.y - 16, 12)); }
+  if (q.id === 'lanterns') { toast(DEMO ? 'Demo complete!' : 'Region one complete!', 'xp', 2600); LANTERNS.forEach(L => sparkle(L.x + 5, L.y - 16, 12)); }
   const f = R1 && FOCUS[q.id]; if (f && q.id !== 'orchard' && q.id !== 'lanterns') sparkle(f[0] * TILE, f[1] * TILE, 18);
   renderHud();
 }
@@ -3844,34 +3770,23 @@ function renderIntro() {
   pick.hidden = REGION_DEFS.length < 2;
   pick.replaceChildren(...REGION_DEFS.map(r => {
     const b = el('button', 'region-opt'); b.type = 'button'; b.setAttribute('aria-pressed', String(r.id === regionId));
-    b.append(el('span', 'tag' + (r.locked ? ' locked' : ''), esc(r.access === 'free' ? 'Free' : 'Early access')));
+    b.append(el('span', 'tag' + (r.locked ? ' locked' : ''), esc(r.locked ? 'Early access' : r.access === 'free' ? 'Free' : 'Paid')));
     const t = el('b'); t.textContent = r.name; const d = el('span'); d.textContent = r.blurb;
     b.append(t, d);
     b.addEventListener('click', () => { if (r.locked) showLockNote(r); else if (r.id !== regionId) travelTo(r.id); });
     return b;
   }));
 }
-/* The intro sits above the dialog, so a locked region explains itself right under the picker. */
+/* The start screen sits above the dialog, so a locked region explains itself right under the picker. */
 function showLockNote(r) {
   const pick = document.getElementById('regionPick');
   let note = document.getElementById('regionLock');
   if (!note) { note = el('p', 'region-lock'); note.id = 'regionLock'; note.setAttribute('role', 'status'); pick.after(note); }
-  const game = r.requires === 'game';
   note.textContent = r.name + ' opens with early access. ';
-  const join = el('a'); join.href = EARLY_ACCESS; join.textContent = 'Join early access';
+  const join = joinLink(''); join.className = '';
   note.append(join, document.createTextNode(' to hear when it opens.'));
 }
 renderIntro();
-/* When the site says which regions this player has, refresh the lists. If the link asked for a
-   members' region that only just unlocked, go there. */
-let followedAsk = false;
-window.addEventListener('bl-members', e => {
-  if (!e.detail || !e.detail.changed) return;
-  REGION_DEFS.splice(0, REGION_DEFS.length, ...regionDefs());
-  const want = REGION_DEFS.find(r => r.id === askedRegion && !r.locked);
-  if (want && want.id !== regionId && !followedAsk) { followedAsk = true; travelTo(want.id); return; }
-  renderIntro();
-});
 if (hasSave) { startBtn.textContent = 'Continue'; freshBtn.hidden = false; }
 function begin() {
   intro.hidden = true; started = true;
