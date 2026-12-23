@@ -20,7 +20,7 @@ Then open these in your browser:
 - Sign-up page: http://localhost:8000/index.html#list
 - Brightloom demo: http://localhost:8000/brightloom/index.html
 
-`npm run dev` runs `server/dev.mjs`, a small preview server in plain Node, the same way Brightloom runs `node server/dev.mjs`. It uses port 8000, so it can run beside Brightloom's server on 8787. Stop it with Ctrl+C. To use another port, run `node server/dev.mjs 3000`.
+`npm run dev` runs `server/dev.mjs`, a small preview server in plain Node. It uses port 8000, so it can run beside the Brightloom demo's `npm run dev` on 8787. Stop it with Ctrl+C. To use another port, run `node server/dev.mjs 3000`.
 
 The built pages are committed, so you don't need to build anything just to look at the site.
 

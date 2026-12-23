@@ -258,7 +258,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 .credits { display: grid; gap: 10px; font-size: 14px; line-height: 1.55; }
 .credits pre { white-space: pre-wrap; font-size: 11.5px; background: #f6f1ff; border-radius: 10px; padding: 10px; max-height: 260px; overflow: auto; }
 
-/* Sensei preview */
+/* Sensei */
 [hidden] { display: none !important; }
 .sensei-ed, .sensei-says { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: start; }
 .sensei-ed { background: #fff3f7; border: 1.5px solid var(--blush-deep); border-radius: 14px; padding: 10px 12px; }
@@ -267,7 +267,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 .sensei-ed .row, .sensei-says .row { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
 .sensei-face { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--blush-deep); image-rendering: pixelated; background: #1c1438; }
 .hint-from { margin: 0 0 4px; font-size: 12px; color: var(--blush-deep); }
-/* Sensei's window: fixed in the bottom-left corner, like buddy.exe in Home Base */
+/* Sensei's window: fixed in the bottom-left corner */
 .sensei-panel { position: fixed; z-index: 6; left: max(16px, env(safe-area-inset-left, 0px)); bottom: max(46px, calc(env(safe-area-inset-bottom, 0px) + 40px)); width: 218px; padding: 0; overflow: hidden; display: grid; }
 .sp-bar { display: flex; align-items: center; gap: 8px; padding: 5px 6px 5px 10px; background: linear-gradient(90deg, #ff7aa8, var(--blush)); border-bottom: 1.5px solid var(--ink); }
 .sp-dots { display: flex; gap: 4px; } .sp-dots i { width: 9px; height: 9px; border-radius: 50%; border: 1.2px solid var(--ink); background: #fffafd; display: block; } .sp-dots i:nth-child(1) { background: #f0508a; } .sp-dots i:nth-child(2) { background: #d4ff00; } .sp-dots i:nth-child(3) { background: #8fb0d6; }
@@ -292,7 +292,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
   .sp-say { margin: 6px; min-height: 0; font-size: 11px; }
 }
 
-/* Sensei, cut out and standing at the bottom of the screen (like the agent in Home Base) */
+/* Sensei, cut out and standing at the bottom of the screen */
 .sensei-cut { position: fixed; z-index: 6; left: max(10px, env(safe-area-inset-left, 0px)); bottom: 0; display: flex; align-items: flex-end; gap: 12px; pointer-events: none; }
 .sc-say { pointer-events: auto; position: relative; margin-bottom: 104px; max-width: 260px; background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 16px; box-shadow: 4px 4px 0 var(--ink); padding: 10px 13px; font: 600 13px/1.45 var(--f-code); display: grid; gap: 4px; justify-items: start; }
 .sc-say::before, .sc-say::after { content: ""; position: absolute; border-style: solid; }
@@ -343,7 +343,7 @@ body.sc-on .hint-line { left: calc(max(10px, env(safe-area-inset-left, 0px)) + 2
 <p class="hint-line">Walk with <span class="kbd">WASD</span> or arrows, or click the ground. <span class="kbd">E</span> to interact. <span class="kbd">Q</span> for Sensei.</p>
 <div id="toasts" aria-live="polite"></div>
 
-<!-- Sensei: stays put in her own window, like the avatar in Home Base -->
+<!-- Sensei, the guide -->
 <aside class="sensei-panel card" id="senseiPanel" aria-label="Sensei, your guide" hidden>
   <div class="sp-bar"><span class="sp-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="sp-t">sensei.exe</span><button class="sp-ask" id="senseiAsk" type="button" aria-label="Ask Sensei (Q)">Ask</button></div>
   <button class="sp-stage" id="senseiStage" type="button" aria-label="Sensei. Tap to say hi."><canvas id="senseiCanvas" width="64" height="64"></canvas></button>
@@ -1861,7 +1861,7 @@ else root.BL_RUNNER = API;
 (function (root) {
 'use strict';
 
-/* Neighbor looks reuse the placeholder character drawer in game.js. */
+/* Neighbor looks reuse the character drawer in game.js. */
 const LOOKS = [
   { skin: '#c98f65', hair: '#2b1d24', top: '#bff3ea', trim: '#178f86', hat: 'cap' },
   { skin: '#7a4a32', hair: '#ece8f3', top: '#ffd98a', trim: '#e0a43a', beard: true },
@@ -2023,8 +2023,7 @@ else root.BL_STORY = API;
 </script>
 <script>window.BL_SENSEI_PLACE = { place: 'window', locked: false };</script>
 <script>
-/* Sensei: Jeseekia's MetaDevGirl pixel avatar, as Brightloom's built-in guide.
-   The drawing code is the "Agent avatar draft" from Home Base (64x64, drawn in code, no image files).
+/* Sensei, Brightloom's built-in guide: a 64x64 pixel portrait drawn in code, no image files.
    This file only draws her. game.js decides where she sits and what she says. */
 (function (root) {
 'use strict';
@@ -2121,7 +2120,7 @@ function paintIcon(cv, name) {
   var f = get(name || 'idle'); if (f) g.drawImage(f, 0, 0, cv.width, cv.height);
 }
 
-/* Paints her with nothing behind her, so she sits right on the game screen (like the agent in Home Base). */
+/* Paints her with nothing behind her, so she sits right on the game screen. */
 function paintCut(cv, name) {
   var g = cv && cv.getContext && cv.getContext('2d'); if (!g) return;
   g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false;
@@ -2501,7 +2500,7 @@ function drawHouse(c) {
   circle(c, dx + 20, dy + 22, 1.8, '#ffe28a');
   c.fillStyle = '#6f55d9'; c.font = '600 8px "JetBrains Mono", monospace'; c.textAlign = 'center'; c.fillText('}i{', dx + 13, dy + 12);
 }
-/* Placeholder shop front: swap for a 4x building sprite later. */
+/* Shop front, drawn in code. */
 function drawBuilding(c, b) {
   const x = b.x * TILE, y = b.y * TILE, w = b.w * TILE, h = b.h * TILE;
   ellipse(c, x + w / 2, y + h - 2, w / 2 + 4, 7, 'rgba(60,40,90,.15)');
@@ -2620,7 +2619,7 @@ function playerLook() {
   return { skin: '#8d5a3b', hair: '#2b1d24', top: top.top, trim: top.trim, glow: !!top.glow, shoes: state.look.shoes, acc: state.look.acc, hat: state.look.hat };
 }
 
-/* Placeholder character: swap this function for sprite frames later. */
+/* A character, drawn in code. */
 function drawCharacter(c, x, y, look, t, moving, facing, s) {
   s = s || 1;
   const phones = look.hat === 'phones';
@@ -3464,12 +3463,11 @@ function collectCharm() {
 }
 
 /* ---------------- Sensei ----------------
-   Jeseekia's MetaDevGirl avatar as the built-in guide. No AI in this version:
-   everything she says comes from the game's own lessons, checks and hints. */
+   The built-in guide. Everything she says comes from the game's own lessons, checks and hints. */
 const SV = window.BL_SENSEI || null;
-/* Where she sits. Three ways, so players can tell us which feels best:
+/* Where she sits. Players pick one of three:
    'window' = her own sensei.exe window in the corner, 'navi' = floats along behind the player,
-   'cutout' = stands at the bottom of the screen with nothing behind her, like the agent in Home Base.
+   'cutout' = stands at the bottom of the screen with nothing behind her.
    A page can set a starting place and lock it (window.BL_SENSEI_PLACE). */
 const SENSEI_CFG = window.BL_SENSEI_PLACE || {};
 const PLACES = { window: 'In my window', navi: 'Following you', cutout: 'At the bottom of the screen' };
