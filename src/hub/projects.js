@@ -34,6 +34,10 @@ var MDW_PROJECTS = [
   { id: 'news', name: 'Patch Notes', by: 'MetaDevWorld news', stat: 'Every Monday', pill: '#ffc2de', x: 500, y: 92, r: 42,
     blurb: 'The week in AI and tech, with one thing to learn and one thing to try from every story.',
     acts: [['Read Patch Notes', 'news/index.html'], ['Get it every Monday', '#list']], boxes: [],
-    support: 'Read it, share it, and subscribe to get it every Monday.', go: ['Read Patch Notes', 'news/index.html'] }
+    support: 'Read it, share it, and subscribe to get it every Monday.', go: ['Read Patch Notes', 'news/index.html'] },
+  { id: 'media', name: 'Media', by: 'MetaDevWorld media', stat: 'Coming soon', pill: '#b9f3ef', x: 660, y: 118, r: 40,
+    blurb: 'Shows and videos from across the MetaDevWorld universe.',
+    acts: [['Join the list', '#list']], boxes: [],
+    support: 'Join the list to hear when the first shows go live.', go: ['Join the list', '#list'] }
 ];
 if (typeof module !== 'undefined') module.exports = MDW_PROJECTS;

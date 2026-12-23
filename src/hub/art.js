@@ -124,8 +124,20 @@ var MDW_ART = (function () {
     kk: { base: '#b9f3ef', shade: '#86e3dd', hi: '#ecfffd', ring: null },
     fashion: { base: '#ffb3dc', shade: '#ff86c4', hi: '#ffe8f4', ring: '#d4ff00', art: true },
     tykes: { base: '#fffafd', shade: '#2a103022', hi: '#ffffff', ring: null },
-    news: { base: '#d4ff00', shade: '#afd600', hi: '#f6ffcc', ring: null }
+    news: { base: '#d4ff00', shade: '#afd600', hi: '#f6ffcc', ring: null },
+    media: { base: '#ff4fa3', shade: '#e8338b', hi: '#ffc2de', ring: null }
   };
+  /* Media: the "On air" concept she picked Dec 23, a little retro TV sitting on top (drawn for a planet of radius 62).
+     The other two concepts (Mic check, Film reel) are kept as alternates outside the site. */
+  function tv() {
+    return '<rect x="-34" y="-26" width="68" height="52" rx="10" fill="' + INK + '" transform="translate(4 5)"/>' +
+      '<rect x="-34" y="-26" width="68" height="52" rx="10" fill="#fffafd" ' + so + '/>' +
+      '<rect x="-26" y="-18" width="44" height="36" rx="6" fill="#2fd6d0" stroke="' + INK + '" stroke-width="3.5" stroke-linejoin="round"/>' +
+      '<path d="M-10 -8 L8 0 L-10 8Z" fill="#ff4fa3" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
+      '<circle cx="27" cy="-8" r="3.5" fill="#ff4fa3"/><circle cx="27" cy="4" r="3.5" fill="#d4ff00" stroke="' + INK + '" stroke-width="1.5"/>' +
+      '<path d="M-14 -26 L-24 -42 M14 -26 L24 -42" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="-24" cy="-43" r="4" fill="#d4ff00" stroke="' + INK + '" stroke-width="3"/><circle cx="24" cy="-43" r="4" fill="#ff4fa3" stroke="' + INK + '" stroke-width="3"/>';
+  }
   /* Patch Notes: the pink satellite from the approved concept (drawn for a planet of radius 70). */
   function satellite() {
     return '<path d="M-26 -30 A40 40 0 0 1 26 -30" fill="none" stroke="#ff4fa3" stroke-width="5" stroke-linecap="round"/>' +
@@ -210,6 +222,10 @@ var MDW_ART = (function () {
     if (id === 'kk') {
       var s4 = r / 48;
       top = onTop(r, 0, s4, bits.shop()) + (opts.small ? '' : '<path class="twinkle" transform="translate(' + f(r * 0.95) + ' ' + f(-r * 0.95) + ') rotate(-12)" d="M0 8 C-14-2 -8-14 0-7 C8-14 14-2 0 8Z" fill="#ff4fa3" ' + so + '/>');
+    }
+    if (id === 'media') {
+      var k6 = r / 62;
+      extra += '<g transform="translate(' + f(0.1 * r) + ' ' + f(-1.26 * r) + ') rotate(-6) scale(' + f(k6) + ')">' + tv() + '</g>';
     }
     if (id === 'news') {
       var k7 = r / 70;
