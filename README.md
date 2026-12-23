@@ -4,13 +4,13 @@ The MetaDevWorld website, served at https://metadevworld.com by GitHub Pages fro
 
 ## Run it on your computer
 
-You need git, Node.js 18 or newer (for the build steps), and Python 3 (for a local web server; any static server works).
+You need git and Node.js 18 or newer. There are no packages to install.
 
 ```bash
 git clone https://github.com/metadevworld/metadevworld.github.io.git
 cd metadevworld.github.io
 git checkout <branch you want to test>   # for example claude/hub-world
-python3 -m http.server 8000
+npm start
 ```
 
 Then open these in your browser:
@@ -20,13 +20,13 @@ Then open these in your browser:
 - Sign-up page: http://localhost:8000/index.html#list
 - Brightloom demo: http://localhost:8000/brightloom/index.html
 
-Stop the server with Ctrl+C. Opening `index.html` straight from the folder also works, but the local server is closest to the live site.
+`npm start` runs `src/serve.mjs`, a small preview server in plain Node. Stop it with Ctrl+C. To use another port, run `node src/serve.mjs 3000`.
 
 The built pages are committed, so you don't need to build anything just to look at the site.
 
 ## Change it and rebuild
 
-GitHub Pages serves the files as they are and runs no build, so after any change in `src/`, run the build and commit the source and the rebuilt pages together.
+GitHub Pages serves the files as they are and runs no build, so after any change in `src/`, run the build and commit the source and the rebuilt pages together. `npm run build` runs both builds at once.
 
 | You changed | Run | It rewrites |
 | --- | --- | --- |
@@ -47,6 +47,7 @@ Then refresh the page in your browser to see it.
 - `signup.js` and `src/signup/`: the one sign-up form. See `src/signup/README.md`.
 - `assets/`: MetaDevWorld logo and icon SVGs.
 - `brightloom/index.html`: the free Brightloom demo, one ready-made page. It is built from the Brightloom game repo, not by hand; see below.
+- `src/serve.mjs` and `package.json`: the local preview server and the `npm start` / `npm run build` commands.
 - `CNAME`: the custom domain. Leave it in place, or the domain stops working.
 
 ## Brightloom demo
