@@ -10,7 +10,7 @@ You need git and Node.js 18 or newer. There are no packages to install.
 git clone https://github.com/metadevworld/metadevworld.github.io.git
 cd metadevworld.github.io
 git checkout <branch you want to test>   # for example claude/hub-world
-npm start
+npm run dev
 ```
 
 Then open these in your browser:
@@ -20,7 +20,7 @@ Then open these in your browser:
 - Sign-up page: http://localhost:8000/index.html#list
 - Brightloom demo: http://localhost:8000/brightloom/index.html
 
-`npm start` runs `src/serve.mjs`, a small preview server in plain Node. Stop it with Ctrl+C. To use another port, run `node src/serve.mjs 3000`.
+`npm run dev` runs `server/dev.mjs`, a small preview server in plain Node, the same way Brightloom runs `node server/dev.mjs`. It uses port 8000, so it can run beside Brightloom's server on 8787. Stop it with Ctrl+C. To use another port, run `node server/dev.mjs 3000`.
 
 The built pages are committed, so you don't need to build anything just to look at the site.
 
@@ -47,7 +47,7 @@ Then refresh the page in your browser to see it.
 - `signup.js` and `src/signup/`: the one sign-up form. See `src/signup/README.md`.
 - `assets/`: MetaDevWorld logo and icon SVGs.
 - `brightloom/index.html`: the free Brightloom demo, one ready-made page. It is built from the Brightloom game repo, not by hand; see below.
-- `src/serve.mjs` and `package.json`: the local preview server and the `npm start` / `npm run build` commands.
+- `server/dev.mjs` and `package.json`: the local preview server and the `npm run dev` / `npm run build` commands.
 - `CNAME`: the custom domain. Leave it in place, or the domain stops working.
 
 ## Brightloom demo

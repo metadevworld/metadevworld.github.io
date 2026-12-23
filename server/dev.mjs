@@ -1,5 +1,6 @@
 // Local preview server for the MetaDevWorld site. Plain Node, no packages to install.
-// Run from the repo folder: npm start  (or: node src/serve.mjs [port])
+// Run from the repo folder: npm run dev  (or: node server/dev.mjs [port])
+// Port 8000, so it can run beside the Brightloom dev server on 8787.
 // Serves the repo folder at http://localhost:8000, the same files GitHub Pages serves.
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
