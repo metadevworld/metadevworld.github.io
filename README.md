@@ -18,6 +18,7 @@ Then open these in your browser:
 - Hub: http://localhost:8000/index.html
 - Patch Notes: http://localhost:8000/news/index.html
 - Sign-up page: http://localhost:8000/index.html#list
+- Brightloom demo: http://localhost:8000/brightloom/index.html
 
 Stop the server with Ctrl+C. Opening `index.html` straight from the folder also works, but the local server is closest to the live site.
 
@@ -45,7 +46,27 @@ Then refresh the page in your browser to see it.
 - `news/`: Patch Notes, built from `src/news/`. See `src/news/README.md` for adding an issue.
 - `signup.js` and `src/signup/`: the one sign-up form. See `src/signup/README.md`.
 - `assets/`: MetaDevWorld logo and icon SVGs.
+- `brightloom/index.html`: the free Brightloom demo, one ready-made page. It is built from the Brightloom game repo, not by hand; see below.
 - `CNAME`: the custom domain. Leave it in place, or the domain stops working.
+
+## Brightloom demo
+
+`brightloom/index.html` is the free demo: Brightloom Village plays, Willowbrook Commons shows as locked, Sensei is in her own window,
+and every Join early access link opens this site's sign-up page. The hub's Play free button opens it.
+
+To rebuild it after the game changes, from this repo's folder:
+
+```bash
+git clone https://github.com/metadevworld/brightloom.git ../brightloom
+cd ../brightloom
+git checkout a4f6adb                      # the early-access-membership branch the demo was made from
+git apply ../metadevworld.github.io/src/brightloom-demo/sensei.diff
+cd ../metadevworld.github.io
+node src/brightloom-demo/build-demo.mjs ../brightloom brightloom/index.html '../index.html?from=brightloom-demo#join' site
+```
+
+`sensei.diff` adds Sensei, the guide window, to that version of the game. Once Sensei is in the game repo itself,
+skip the `git apply` line. If the game code has moved on, the build stops and names the line it couldn't find.
 
 ## Email sign-ups
 
