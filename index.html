@@ -304,8 +304,20 @@ var MDW_ART = (function () {
     kk: { base: '#b9f3ef', shade: '#86e3dd', hi: '#ecfffd', ring: null },
     fashion: { base: '#ffb3dc', shade: '#ff86c4', hi: '#ffe8f4', ring: '#d4ff00', art: true },
     tykes: { base: '#fffafd', shade: '#2a103022', hi: '#ffffff', ring: null },
-    news: { base: '#d4ff00', shade: '#afd600', hi: '#f6ffcc', ring: null }
+    news: { base: '#d4ff00', shade: '#afd600', hi: '#f6ffcc', ring: null },
+    media: { base: '#ff4fa3', shade: '#e8338b', hi: '#ffc2de', ring: null }
   };
+  /* Media: the "On air" concept she picked Dec 23, a little retro TV sitting on top (drawn for a planet of radius 62).
+     The other two concepts (Mic check, Film reel) are kept as alternates outside the site. */
+  function tv() {
+    return '<rect x="-34" y="-26" width="68" height="52" rx="10" fill="' + INK + '" transform="translate(4 5)"/>' +
+      '<rect x="-34" y="-26" width="68" height="52" rx="10" fill="#fffafd" ' + so + '/>' +
+      '<rect x="-26" y="-18" width="44" height="36" rx="6" fill="#2fd6d0" stroke="' + INK + '" stroke-width="3.5" stroke-linejoin="round"/>' +
+      '<path d="M-10 -8 L8 0 L-10 8Z" fill="#ff4fa3" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
+      '<circle cx="27" cy="-8" r="3.5" fill="#ff4fa3"/><circle cx="27" cy="4" r="3.5" fill="#d4ff00" stroke="' + INK + '" stroke-width="1.5"/>' +
+      '<path d="M-14 -26 L-24 -42 M14 -26 L24 -42" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="-24" cy="-43" r="4" fill="#d4ff00" stroke="' + INK + '" stroke-width="3"/><circle cx="24" cy="-43" r="4" fill="#ff4fa3" stroke="' + INK + '" stroke-width="3"/>';
+  }
   /* Patch Notes: the pink satellite from the approved concept (drawn for a planet of radius 70). */
   function satellite() {
     return '<path d="M-26 -30 A40 40 0 0 1 26 -30" fill="none" stroke="#ff4fa3" stroke-width="5" stroke-linecap="round"/>' +
@@ -390,6 +402,10 @@ var MDW_ART = (function () {
     if (id === 'kk') {
       var s4 = r / 48;
       top = onTop(r, 0, s4, bits.shop()) + (opts.small ? '' : '<path class="twinkle" transform="translate(' + f(r * 0.95) + ' ' + f(-r * 0.95) + ') rotate(-12)" d="M0 8 C-14-2 -8-14 0-7 C8-14 14-2 0 8Z" fill="#ff4fa3" ' + so + '/>');
+    }
+    if (id === 'media') {
+      var k6 = r / 62;
+      extra += '<g transform="translate(' + f(0.1 * r) + ' ' + f(-1.26 * r) + ') rotate(-6) scale(' + f(k6) + ')">' + tv() + '</g>';
     }
     if (id === 'news') {
       var k7 = r / 70;
@@ -484,7 +500,11 @@ var MDW_PROJECTS = [
   { id: 'news', name: 'Patch Notes', by: 'MetaDevWorld news', stat: 'Every Monday', pill: '#ffc2de', x: 500, y: 92, r: 42,
     blurb: 'The week in AI and tech, with one thing to learn and one thing to try from every story.',
     acts: [['Read Patch Notes', 'news/index.html'], ['Get it every Monday', '#list']], boxes: [],
-    support: 'Read it, share it, and subscribe to get it every Monday.', go: ['Read Patch Notes', 'news/index.html'] }
+    support: 'Read it, share it, and subscribe to get it every Monday.', go: ['Read Patch Notes', 'news/index.html'] },
+  { id: 'media', name: 'Media', by: 'MetaDevWorld media', stat: 'Coming soon', pill: '#b9f3ef', x: 660, y: 118, r: 40,
+    blurb: 'Shows and videos from across the MetaDevWorld universe.',
+    acts: [['Join the list', '#list']], boxes: [],
+    support: 'Join the list to hear when the first shows go live.', go: ['Join the list', '#list'] }
 ];
 
 
@@ -494,14 +514,14 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const act=(a,pri)=>a[1]==='out'?`<a class="btn ${pri?'pri':''}" href="#" data-out>${esc(a[0])} ↗</a>`:`<a class="btn ${pri?'pri':''}" href="${a[1]}">${esc(a[0])}</a>`;
 // the universe: a wide layout, and a tall one for phones
-const PHONE={fs:23,home:[210,140,56],brightloom:[108,375,46],sparkle:[318,370,40],ffccbc:[108,615,42],tykes:[318,615,42],fdio:[108,860,42],kk:[318,860,40],fashion:[108,1110,42],news:[318,1110,40],
- sp:[[40,40,10,'#d4ff00'],[380,50,9,'#2fd6d0'],[30,250,8,'#ff4fa3'],[395,250,10,'#d4ff00'],[212,500,8,'#2fd6d0'],[212,745,9,'#d4ff00'],[30,1000,9,'#ff4fa3'],[392,1010,9,'#2fd6d0'],[60,1230,8,'#d4ff00'],[370,1235,8,'#ff4fa3']],
- dots:[[120,60],[300,90],[60,480],[360,500],[150,740],[290,980],[40,1150],[380,1150],[210,1240]]};
+const PHONE={fs:23,home:[210,140,56],brightloom:[108,375,46],sparkle:[318,370,40],ffccbc:[108,615,42],tykes:[318,615,42],fdio:[108,860,42],kk:[318,860,40],fashion:[210,1110,42],news:[108,1360,40],media:[318,1360,40],
+ sp:[[40,40,10,'#d4ff00'],[380,50,9,'#2fd6d0'],[30,250,8,'#ff4fa3'],[395,250,10,'#d4ff00'],[212,500,8,'#2fd6d0'],[212,745,9,'#d4ff00'],[30,1000,9,'#ff4fa3'],[392,1010,9,'#2fd6d0'],[60,1230,8,'#d4ff00'],[370,1235,8,'#ff4fa3'],[212,1290,9,'#2fd6d0'],[22,1320,9,'#ff4fa3'],[400,1330,8,'#d4ff00']],
+ dots:[[120,60],[300,90],[60,480],[360,500],[150,740],[290,980],[40,1150],[380,1150],[210,1240],[60,1300],[360,1300],[210,1490]]};
 const map=$('#map');let mode='';
 function draw(){
  const phone=matchMedia('(max-width:640px)').matches,m=phone?'p':'w';if(m===mode)return;mode=m;
  const u=A.map(P,phone?PHONE:{});
- map.setAttribute('viewBox',phone?'0 0 420 1270':'0 0 1000 780');
+ map.setAttribute('viewBox',phone?'0 0 420 1500':'0 0 1000 780');
  map.innerHTML=`<defs>${u.defs}</defs>${u.svg}`;
 }
 draw();matchMedia('(max-width:640px)').addEventListener('change',draw);
