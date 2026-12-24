@@ -35,9 +35,9 @@ var MDW_PROJECTS = [
     blurb: 'The week in AI and tech, with one thing to learn and one thing to try from every story.',
     acts: [['Read Patch Notes', 'news/index.html'], ['Get it every Monday', '#list']], boxes: [],
     support: 'Read it, share it, and subscribe to get it every Monday.', go: ['Read Patch Notes', 'news/index.html'] },
-  { id: 'media', name: 'Media', by: 'MetaDevWorld media', stat: 'Coming soon', pill: '#b9f3ef', x: 660, y: 118, r: 40,
+  { id: 'media', name: 'Media', by: 'MetaDevWorld media', stat: 'Watch now', pill: '#b9f3ef', x: 660, y: 118, r: 40,
     blurb: 'Shows and videos from across the MetaDevWorld universe.',
-    acts: [['Join the list', '#list']], boxes: [],
-    support: 'Join the list to hear when the first shows go live.', go: ['Join the list', '#list'] }
+    acts: [['Watch on YouTube', 'https://www.youtube.com/@metadevgirl'], ['Join the list', '#list']], boxes: [],
+    support: 'Watch on YouTube, or join the list to hear when new shows go live.', go: ['Watch on YouTube', 'https://www.youtube.com/@metadevgirl'] }
 ];
 if (typeof module !== 'undefined') module.exports = MDW_PROJECTS;

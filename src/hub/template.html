@@ -183,7 +183,7 @@ footer svg{width:34px;height:34px}
 const A=MDW_ART,P=MDW_PROJECTS,R=P.filter(p=>p.id!=='home');
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const act=(a,pri)=>a[1]==='out'?`<a class="btn ${pri?'pri':''}" href="#" data-out>${esc(a[0])} ↗</a>`:`<a class="btn ${pri?'pri':''}" href="${a[1]}">${esc(a[0])}</a>`;
+const act=(a,pri)=>a[1]==='out'?`<a class="btn ${pri?'pri':''}" href="#" data-out>${esc(a[0])} ↗</a>`:/^https:\/\//.test(a[1])?`<a class="btn ${pri?'pri':''}" href="${a[1]}" target="_blank" rel="noopener">${esc(a[0])} ↗</a>`:`<a class="btn ${pri?'pri':''}" href="${a[1]}">${esc(a[0])}</a>`;
 // the universe: a wide layout, and a tall one for phones
 const PHONE={fs:23,home:[210,140,56],brightloom:[108,375,46],sparkle:[318,370,40],ffccbc:[108,615,42],tykes:[318,615,42],fdio:[108,860,42],kk:[318,860,40],fashion:[210,1110,42],news:[108,1360,40],media:[318,1360,40],
  sp:[[40,40,10,'#d4ff00'],[380,50,9,'#2fd6d0'],[30,250,8,'#ff4fa3'],[395,250,10,'#d4ff00'],[212,500,8,'#2fd6d0'],[212,745,9,'#d4ff00'],[30,1000,9,'#ff4fa3'],[392,1010,9,'#2fd6d0'],[60,1230,8,'#d4ff00'],[370,1235,8,'#ff4fa3'],[212,1290,9,'#2fd6d0'],[22,1320,9,'#ff4fa3'],[400,1330,8,'#d4ff00']],
