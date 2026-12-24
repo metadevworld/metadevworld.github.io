@@ -1,7 +1,7 @@
 # Sign-ups
 
 The site has one sign-up form, on the hub's list page (`index.html#list`; `#join` opens it with Brightloom ticked). It saves to one private Google Sheet:
-**MetaDevWorld sign-ups** in The Vault > MetaDevWorld. It has one row per sign-up: time, first name, email,
+**MetaDevWorld sign-ups**, which only its owner can open. It has one row per sign-up: time, first name, email,
 interests, languages, where they are in tech, the page it came from, and which form. Only email is required.
 The pick lists live in `form.js`.
 
