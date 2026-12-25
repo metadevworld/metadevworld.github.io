@@ -2,6 +2,9 @@
 
 The MetaDevWorld website, served at https://metadevworld.com by GitHub Pages from the `main` branch.
 
+For the holidays the page has falling snow, string lights, snow on the countdown tiles and a snow drift, all in
+the logo's colors. The snow stays still for visitors who turn motion down in their device settings.
+
 ## Run it on your computer
 
 You need git and Node.js 18 or newer. There are no packages to install.
