@@ -33,6 +33,13 @@ h1 em{font-style:normal;color:var(--pink)}
 .lab{display:block;margin-top:6px;font:700 clamp(11px,1.6vw,13px) "JetBrains Mono",ui-monospace,monospace;letter-spacing:.02em}
 .when{margin:22px 0 0;font-weight:800}
 .when span{background:var(--cream);border:2.5px solid var(--ink);border-radius:999px;padding:6px 14px;display:inline-block}
+.status{margin:16px 0 0;min-height:1.6em;font:700 clamp(13px,1.8vw,15px) "JetBrains Mono",ui-monospace,monospace;transition:opacity .35s}
+.status.fade{opacity:0}
+#noteSpot{position:fixed;top:62px;left:0;right:0;z-index:5;display:flex;justify-content:center;padding:0 14px;pointer-events:none}
+.note{position:relative;pointer-events:auto;margin:0;max-width:30em;background:var(--lime);border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:10px 40px 10px 16px;font-weight:800;text-align:left;transform:rotate(-1.5deg);animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.note button{position:absolute;top:6px;right:8px;width:26px;height:26px;border:2px solid var(--ink);border-radius:50%;background:var(--cream);font:800 15px/1 Nunito,sans-serif;color:var(--ink);cursor:pointer}
+.clock.jolt .tile{animation:jolt .6s ease-in-out}
+.clock.final .tile{animation:pulse 1s ease-in-out infinite}
 .open h1 em{color:var(--ink);background:var(--lime);padding:0 .18em;border-radius:12px;border:3px solid var(--ink)}
 footer{position:relative;text-align:center;padding:0 16px 24px;font-size:14px}
 /* winter: falling snow, string lights, snow caps and a snow drift, all in the logo's colors */
@@ -48,9 +55,12 @@ footer .cheer{display:inline-block;margin-bottom:8px;background:var(--cream);bor
 footer .cheer i{font-style:normal;color:var(--pink)}
 main{z-index:1}
 [hidden]{display:none!important}
+@keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}}
+@keyframes jolt{25%{transform:rotate(-4deg)}50%{transform:rotate(3deg) translateY(-6px)}75%{transform:rotate(-2deg)}}
+@keyframes pulse{50%{transform:scale(1.04)}}
 @keyframes bob{50%{transform:translateY(-10px) rotate(-3deg)}}
 @keyframes fall{from{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(var(--w),55vh,0) rotate(180deg)}to{transform:translate3d(0,112vh,0) rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.planet{animation:none}.snow span{animation:none;top:var(--y)}}
+@media (prefers-reduced-motion:reduce){.planet,.note,.clock.jolt .tile,.clock.final .tile{animation:none}.status{transition:none}.snow span{animation:none;top:var(--y)}}
 @media (max-width:460px){.clock{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}}
 </style>
 </head>
@@ -76,6 +86,8 @@ main{z-index:1}
    <div class="tile"><span class="num" id="s">00</span><span class="lab">seconds</span></div>
   </div>
   <p class="when" id="when" hidden><span></span></p>
+  <p class="status" id="status" hidden></p>
+  <div id="noteSpot"></div>
  </section>
 </main>
 <svg class="drift" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C40 14 80 16 118 28s70 10 104-6 78-14 110 6 50 18 68 8V60H0Z" fill="var(--cream)" stroke="var(--ink)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
@@ -95,30 +107,95 @@ for (let i = 0; i < count; i++) {
 /* LAUNCH TIME: the one setting. Use the date and time with its offset from UTC.
    Detroit in winter is -05:00, for example '2027-01-01T12:00:00-05:00' for noon on Jan 1.
    Leave it empty ('') and the page just says coming soon, with no countdown. */
-const LAUNCH = '2026-12-25T12:00:00-05:00';
+const LAUNCH = '2026-12-25T23:59:00-05:00';
 
 const $ = id => document.getElementById(id);
-const target = LAUNCH ? new Date(LAUNCH) : null;
 const pad = n => String(n).padStart(2, '0');
+const pick = list => list[Math.floor(Math.random() * list.length)];
+let target = LAUNCH ? new Date(LAUNCH) : null, timer = 0;
+
+/* little things to read while you wait: a new line every few seconds */
+const busy = ['Polishing the rings…', 'Untangling the string lights…', 'Giving the planet one more coat of pink…',
+  'Teaching the snowflakes to land softly…', 'Counting snowflakes. We lost count.', 'Asking the lime door to open a little wider…',
+  'Double-checking the stars are sparkly enough…', 'Warming up cocoa for the crew…', 'Fluffing the snow on the tiles…',
+  'Rehearsing the grand entrance…'];
+const almost = ['Almost there…', 'Hold on to your hat…', 'Any second now…'];
+let line = Math.floor(Math.random() * busy.length);
+function rotate(first) {
+  const el = $('status'), left = target - Date.now();
+  line = (line + 1 + Math.floor(Math.random() * (busy.length - 1))) % busy.length;
+  const next = left > 0 && left < 60000 ? pick(almost) : busy[line];
+  if (first) { el.textContent = next; return; }
+  el.classList.add('fade');
+  setTimeout(() => { el.textContent = next; el.classList.remove('fade'); }, 350);
+}
+
+/* a sticker note, for visitors who notice the landing time moved */
+function note(text) {
+  const spot = $('noteSpot');
+  spot.innerHTML = '<p class="note" role="status"><span></span><button type="button" aria-label="Close">×</button></p>';
+  spot.querySelector('span').textContent = text;
+  spot.querySelector('button').onclick = () => { spot.innerHTML = ''; };
+}
+function jolt() { const c = $('clock'); c.classList.remove('jolt'); void c.offsetWidth; c.classList.add('jolt'); }
+
 function open() {
+  clearInterval(timer);
   document.body.classList.add('open');
-  $('clock').hidden = true; $('when').hidden = true;
+  $('clock').hidden = true; $('when').hidden = true; $('status').hidden = true;
   $('title').innerHTML = 'MetaDevWorld is <em>open</em>';
   $('lede').textContent = 'Refresh the page to step inside.';
 }
-if (target && !isNaN(target)) {
-  $('clock').hidden = false; $('when').hidden = false;
+function start() {
+  document.body.classList.remove('open');
+  $('title').innerHTML = 'A whole universe is <em>coming soon</em>';
+  $('lede').textContent = 'Games, learning and style, each on a planet of its own. Get ready to land.';
+  $('clock').hidden = false; $('when').hidden = false; $('status').hidden = false;
   $('when').firstChild.textContent = 'Landing ' + target.toLocaleString(undefined, { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
-  const tick = () => {
-    const left = target - Date.now();
-    if (left <= 0) { open(); clearInterval(timer); return; }
-    const s = Math.floor(left / 1000);
-    $('d').textContent = Math.floor(s / 86400);
-    $('h').textContent = pad(Math.floor(s / 3600) % 24);
-    $('m').textContent = pad(Math.floor(s / 60) % 60);
-    $('s').textContent = pad(s % 60);
-  };
-  const timer = setInterval(tick, 1000); tick();
+  clearInterval(timer); timer = setInterval(tick, 1000); tick();
+}
+function tick() {
+  const left = target - Date.now();
+  if (left <= 0) { open(); return; }
+  const s = Math.floor(left / 1000);
+  $('d').textContent = Math.floor(s / 86400);
+  $('h').textContent = pad(Math.floor(s / 3600) % 24);
+  $('m').textContent = pad(Math.floor(s / 60) % 60);
+  $('s').textContent = pad(s % 60);
+  $('clock').classList.toggle('final', left < 60000);
+}
+
+if (target && !isNaN(target)) {
+  if (target > Date.now()) start(); else open();
+  rotate(true); setInterval(rotate, 6000);
+
+  /* came back and the landing time is different from last visit */
+  let seen = null;
+  try { seen = localStorage.getItem('mdw-landing'); localStorage.setItem('mdw-landing', LAUNCH); } catch (e) {}
+  if (seen && seen !== LAUNCH && target > Date.now()) note(pick([
+    'Plot twist: the landing moved! The planet wanted one more coat of glitter.',
+    'You came back! The landing moved a little. Good things take their time.',
+    'Welcome back, early bird. New landing time, same sparkly planet.']));
+
+  /* still watching? every minute, look for a newer landing time and switch to it on the spot */
+  let current = LAUNCH;
+  if (location.protocol.startsWith('http')) setInterval(async () => {
+    if (document.hidden) return;
+    try {
+      const page = await (await fetch(location.pathname, { cache: 'no-store' })).text();
+      const found = (page.match(/const LAUNCH = '([^']*)'/) || [])[1];
+      const when = found ? new Date(found) : null;
+      if (!when || isNaN(when) || found === current) return;
+      current = found; target = when;
+      try { localStorage.setItem('mdw-landing', found); } catch (e) {}
+      if (when > Date.now()) {
+        start(); jolt();
+        note(pick(['Whoa, you caught it! The landing just moved while you were watching.',
+          'Did you see that? The countdown just changed. You are officially part of the crew.',
+          'Sneaky! The landing moved right in front of you. Thanks for keeping watch.']));
+      } else open();
+    } catch (e) {}
+  }, 60000);
 }
 }
 </script>
