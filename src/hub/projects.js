@@ -1,7 +1,7 @@
 /* What visitors see about each project. Visitor-facing words only. */
 var MDW_PROJECTS = [
   { id: 'home', name: 'MetaDevWorld', stat: 'Home base', pill: '#fffafd', x: 500, y: 300, r: 66, aria: 'About MetaDevWorld' },
-  { id: 'brightloom', name: 'Brightloom', by: 'A MetaDevWorld game', stat: 'Play free now', pill: '#d4ff00', x: 200, y: 165, r: 58,
+  { id: 'brightloom', name: 'MetaDevLand', by: 'A MetaDevWorld game', stat: 'Play free now', pill: '#d4ff00', x: 200, y: 165, r: 58,
     blurb: 'A cozy open world where coding lessons are quests. Two regions are free to play, with more on the way.',
     acts: [['Play free', 'out'], ['Join early access', '#join']],
     boxes: [['Free to play', ['Brightloom Village', 'Willowbrook Commons']], ['Early access members', ['Play new regions as they open', 'Help fund what comes next']]],
