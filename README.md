@@ -36,7 +36,7 @@ music and video files.
 ## The launch time
 
 The launch time is the one line in `launch.js`, written with its offset from UTC (Detroit in winter is -05:00).
-It's set to `2026-12-29T00:00:00-05:00`, midnight Eastern at the end of Mon Dec 28.
+It's set to `2026-12-29T12:00:00-05:00`, noon Eastern on Tue Dec 29.
 
 - Before that time, the front page shows the countdown.
 - At zero, the countdown says MetaDevWorld is open and opens the walkable world. Nobody has to refresh.
