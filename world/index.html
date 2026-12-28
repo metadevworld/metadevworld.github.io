@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MetaDevWorld: walk the world</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700&display=swap">
 <style>
+@font-face{font-family:Fredoka;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500.woff2) format('woff2');unicode-range:U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212}
+@font-face{font-family:Fredoka;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600.woff2) format('woff2');unicode-range:U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212}
+@font-face{font-family:Fredoka;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/fredoka-latin-700.woff2) format('woff2');unicode-range:U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212}
+@font-face{font-family:Nunito;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/nunito-latin-400.woff2) format('woff2');unicode-range:U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212}
+@font-face{font-family:Nunito;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700.woff2) format('woff2');unicode-range:U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212}
 :root{--ink:#2a1030;--pink:#ff4fa3;--cyan:#2fd6d0;--lime:#d4ff00;--blush:#ffe9f4;--card:#fffafd;--space:#180a1c}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--space);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -29,6 +31,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offse
 #start h1 em{font-style:normal;color:var(--pink)}
 #start p{margin:10px 0 0;font:500 clamp(16px,2.6vw,20px) Fredoka,Nunito,sans-serif;color:#ffd6ea}
 #go{pointer-events:auto;min-height:60px;padding:10px 34px;font-size:22px;font-weight:700;background:var(--lime);border:3px solid var(--ink);border-radius:999px;box-shadow:0 6px 0 var(--ink),0 0 0 6px #ffffff22}
+#start .enter{display:flex;flex-direction:column;align-items:center;gap:14px}
+.flat{pointer-events:auto;display:inline-block;padding:8px 16px;border-radius:999px;color:#fff;font:600 16px Fredoka,Nunito,sans-serif;text-decoration:underline;text-underline-offset:4px;background:#2a1030aa}
+.flat:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 #go:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
 #go[disabled]{opacity:.6}
 
@@ -77,7 +82,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offse
 #pass .sub{margin:4px 0 0;font-size:15px;color:#6e4a5c}
 #fade{position:fixed;inset:0;z-index:12;background:var(--space);opacity:0;pointer-events:none;transition:opacity .3s}
 #fade.on{opacity:1}
-#err{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:24px;text-align:center;color:#fff;font:600 18px Fredoka,sans-serif}
+#err{position:fixed;inset:0;z-index:30;display:none;place-content:center;justify-items:center;gap:16px;padding:24px;text-align:center;color:#fff;font:600 18px Fredoka,sans-serif}
+#err p{margin:0;max-width:30ch}
+#err .flat{background:var(--lime);color:var(--ink);text-decoration:none;font-weight:700;border:2.5px solid var(--ink)}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style>
 </head>
@@ -92,7 +99,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offse
     </div>
     <p>A universe of worlds. Land, look around, then fly to the next one.</p>
   </div>
-  <button id="go" type="button" disabled>Loading the world…</button>
+  <div class="enter">
+    <button id="go" type="button" disabled>Loading the world…</button>
+    <a class="flat" href="../">Flat version</a>
+  </div>
 </div>
 
 <div id="hud">
@@ -118,9 +128,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offse
 </section>
 
 <div id="fade"></div>
-<div id="err">This world needs 3D graphics, and this browser could not start them. Try another browser or device.</div>
+<div id="err"><p>This world needs 3D graphics, and this browser could not start them.</p><a class="flat" href="../">Open the flat version</a></div>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';

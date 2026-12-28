@@ -47,4 +47,14 @@ What's in the folder:
 - `world/audio/devlog-backdrop-beat-soft.mp3`: the background music. It starts on the first tap; the round button
   at the bottom right, or the M key, switches it off.
 
-The page loads its 3D library (three.js) and its two fonts from the web, so it needs a connection the first time it opens.
+- `world/vendor/three/`: the 3D library the world is drawn with (three.js 0.160.0), kept in the repo so the page loads it
+  from this site. Its MIT license is in `world/vendor/three/LICENSE` and has to stay with the files.
+- `world/fonts/`: the two fonts, Fredoka and Nunito, also served from this site. Their Open Font License texts sit
+  beside them.
+
+Everything the world needs is in this repo: it loads nothing from other sites, so it also runs with no internet
+connection once the server is running.
+
+A **Flat version** link sits under the Touch down button on the start screen, and on the message a visitor sees when
+their browser can't run 3D. Both open the site's front page (`../`). To send them somewhere else, change the two
+`href="../"` links marked `class="flat"` in `world/index.html`.
