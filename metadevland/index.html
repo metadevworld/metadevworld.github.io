@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Brightloom: Play the demo</title>
+<title>MetaDevLand: Play the demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -446,8 +446,8 @@ body.sc-on .hint-line { left: calc(max(10px, env(safe-area-inset-left, 0px)) + 2
 <section id="intro" aria-labelledby="introTitle">
   <div class="intro-card">
     <div class="crest" aria-label="Whimsicode crest"><span class="w wl">}</span> <span class="a wl">&gt;</span> <span class="i">i</span> <span class="a wr">&lt;</span> <span class="w wr">{</span></div>
-    <h1 id="introTitle">Brightloom<small id="introSub">A Whimsicode village · region one</small></h1>
-    <p id="introBlurb">Brightloom is waking up for its lantern festival, and everything needs a little code. Meet eight neighbors, learn JavaScript one idea at a time, and watch the village change as you go.</p>
+    <h1 id="introTitle">MetaDevLand<small id="introSub">Brightloom Village · region one</small></h1>
+    <p id="introBlurb">Brightloom Village is waking up for its lantern festival, and everything needs a little code. Meet eight neighbors, learn JavaScript one idea at a time, and watch the village change as you go.</p>
     <ul class="howto">
       <li><span class="kbd">WASD</span> or arrow keys to walk, or click and tap the ground</li>
       <li><span class="kbd">E</span> or the button at the bottom to talk and look around</li>
@@ -2022,7 +2022,7 @@ else root.BL_STORY = API;
 
 </script>
 <script>window.BL_SENSEI_PLACE = { place: 'window', locked: false };</script>
-<script>window.BL_DEMO_SETTINGS = {"join":"../index.html?from=brightloom-demo#join","newTab":false};</script>
+<script>window.BL_DEMO_SETTINGS = {"join":"../index.html?from=metadevland-demo#join","newTab":false};</script>
 <script>
 /* The free demo's settings. While this file is on the page, Willowbrook Commons is locked: the start screen and the
    travel post show it with a Join early access link, and finishing the last quest shows an end card.
@@ -2032,7 +2032,7 @@ else root.BL_STORY = API;
   'use strict';
   var s = root.BL_DEMO_SETTINGS || {};
   root.BL_DEMO = {
-    join: s.join || 'https://metadevworld.com/?from=brightloom-demo#join',
+    join: s.join || 'https://metadevworld.com/?from=metadevland-demo#join',
     newTab: s.newTab !== false,
     locked: [{ id: 'willowbrook', name: 'Willowbrook Commons', kicker: 'A riverside market town', blurb: 'A riverside market town with ten new neighbors to help.' }]
   };
@@ -2040,7 +2040,7 @@ else root.BL_STORY = API;
 
 </script>
 <script>
-/* Sensei, Brightloom's built-in guide: a 64x64 pixel portrait drawn in code, no image files.
+/* Sensei, MetaDevLand's built-in guide: a 64x64 pixel portrait drawn in code, no image files.
    This file only draws her. game.js decides where she sits and what she says. */
 (function (root) {
 'use strict';
@@ -2158,7 +2158,7 @@ root.BL_SENSEI = { AV: AV, frame: get, paintIcon: paintIcon, paintCut: paintCut,
 
 </script>
 <script>
-/* Brightloom. The world, the neighbors, the editor and the lessons.
+/* MetaDevLand. The world, the neighbors, the editor and the lessons.
    Region one's quests live in quests.js. Other regions are built by story.js from an imported curriculum.
    The code runner lives in runner.js. */
 (() => {
@@ -3018,7 +3018,7 @@ function openLocked(r) {
 }
 function demoCta() {
   const box = el('div', 'demo-cta');
-  box.append(el('h4', '', 'You finished the Brightloom demo!'));
+  box.append(el('h4', '', 'You finished the MetaDevLand demo!'));
   box.append(el('p', '', 'Willowbrook Commons and more regions open with early access. Add your email to hear first when they do.'));
   const row = el('div', 'row'); row.style.justifyContent = 'center'; row.append(joinLink('primary')); box.append(row);
   return box;
@@ -3434,7 +3434,7 @@ function renderJournal() {
 
 function renderCredits() {
   const box = el('div', 'credits');
-  box.append(el('p', '', '<b>Brightloom</b> is made by MetaDevWorld.'));
+  box.append(el('p', '', '<b>MetaDevLand</b> is made by MetaDevWorld.'));
   REGION_DEFS.filter(r => r.curriculum && r.credit).forEach(r => {
     const cur = STORY.findCurriculum(r.curriculum), src = cur.source;
     const h = el('p'); h.innerHTML = '<b></b><br>'; h.querySelector('b').textContent = r.name;
