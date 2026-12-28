@@ -65,6 +65,8 @@ node tools/build-demo.mjs --site --join '../index.html?from=metadevland-demo#joi
 
 Then commit the new `metadevland/index.html` here.
 
+This repo is public, so the demo page here is the game's minified build with a copyright notice at the top. Run `npm install` in the game repo first; the build needs it to write that page. If the page you built is thousands of lines long, it is the readable build: don't commit it.
+
 ## Email sign-ups
 
 The site has one sign-up form, on the hub's list page; Patch Notes and the MetaDevLand demo link to it. It saves to a
