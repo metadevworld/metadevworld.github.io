@@ -18,9 +18,9 @@ Then open these in your browser:
 - Hub: http://localhost:8000/index.html
 - Patch Notes: http://localhost:8000/news/index.html
 - Sign-up page: http://localhost:8000/index.html#list
-- Brightloom demo: http://localhost:8000/brightloom/index.html
+- MetaDevLand demo: http://localhost:8000/metadevland/index.html
 
-`npm run dev` runs `server/dev.mjs`, a small preview server in plain Node. It uses port 8000, so it can run beside the Brightloom demo's `npm run dev` on 8787. Stop it with Ctrl+C. To use another port, run `node server/dev.mjs 3000`.
+`npm run dev` runs `server/dev.mjs`, a small preview server in plain Node. It uses port 8000, so it can run beside the MetaDevLand demo's `npm run dev` on 8787. Stop it with Ctrl+C. To use another port, run `node server/dev.mjs 3000`.
 
 The built pages are committed, so you don't need to build anything just to look at the site.
 
@@ -46,28 +46,28 @@ Then refresh the page in your browser to see it.
 - `news/`: Patch Notes, built from `src/news/`. See `src/news/README.md` for adding an issue.
 - `signup.js` and `src/signup/`: the one sign-up form. See `src/signup/README.md`.
 - `assets/`: MetaDevWorld logo and icon SVGs.
-- `brightloom/index.html`: the free Brightloom demo, one ready-made page built in the Brightloom game repo; see below.
+- `metadevland/index.html`: the free MetaDevLand demo, one ready-made page built in the game repo; see below.
 - `server/dev.mjs` and `package.json`: the local preview server and the `npm run dev` / `npm run build` commands.
 - `CNAME`: the custom domain. Leave it in place, or the domain stops working.
 
-## Brightloom demo
+## MetaDevLand demo
 
-`brightloom/index.html` is the free demo: Brightloom Village plays, Willowbrook Commons shows as locked, Sensei is in her own window,
+`metadevland/index.html` is the free demo: Brightloom Village plays, Willowbrook Commons shows as locked, Sensei is in her own window,
 and every Join early access link opens this site's sign-up page. The hub's Play free button opens it. It's one ready-made page,
 so this site needs nothing from the game repo to serve it.
 
-The page is built in the Brightloom game repo, on its `claude/public-demo` branch (see "The free demo" in that repo's README).
+The page is built in the game repo (see "The free demo" in that repo's README).
 To update it, clone the game repo next to this one and run, from the game repo's folder:
 
 ```bash
-node tools/build-demo.mjs --site --join '../index.html?from=brightloom-demo#join' --out ../metadevworld.github.io/brightloom/index.html
+node tools/build-demo.mjs --site --join '../index.html?from=metadevland-demo#join' --out ../metadevworld.github.io/metadevland/index.html
 ```
 
-Then commit the new `brightloom/index.html` here.
+Then commit the new `metadevland/index.html` here.
 
 ## Email sign-ups
 
-The site has one sign-up form, on the hub's list page; Patch Notes and the Brightloom demo link to it. It saves to a
+The site has one sign-up form, on the hub's list page; Patch Notes and the MetaDevLand demo link to it. It saves to a
 private Google Sheet through a small Google Apps Script. Until the script is deployed and its link is in
 `src/signup/endpoint.txt`, the form says sign-ups open soon. `src/signup/README.md` has the steps.
 

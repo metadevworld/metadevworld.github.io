@@ -25,7 +25,7 @@ const projects = fs.readFileSync(path.join(here, 'projects.js'), 'utf8').replace
 /* Email sign-ups: one shared form (src/signup/form.js), sent by /signup.js to the private sign-ups Sheet. See src/signup/README.md. */
 const { formHTML } = require('../signup/form.js');
 require('../signup/build.js')();
-const signupList = formHTML({ id: 'le', form: 'MetaDevWorld list', source: 'hub', button: 'Join the list' }); /* the site's one sign-up form; every other page links here (#list, or #join to tick Brightloom) */
+const signupList = formHTML({ id: 'le', form: 'MetaDevWorld list', source: 'hub', button: 'Join the list' }); /* the site's one sign-up form; every other page links here (#list, or #join to tick MetaDevLand) */
 const out = fs.readFileSync(path.join(here, 'template.html'), 'utf8')
   .replace('{{LOCKUP}}', () => lockup).replace('{{ICON}}', () => big).replace('{{FOOTICON}}', () => foot)
   .replace('{{ART}}', () => icons + art).replace('{{SIGNUP_LIST}}', () => signupList).replace('{{PROJECTS}}', () => projects);
