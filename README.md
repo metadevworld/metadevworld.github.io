@@ -20,7 +20,7 @@ Then open these in your browser:
 - Sign-up page: http://localhost:8000/index.html#list
 - Brightloom demo: http://localhost:8000/brightloom/index.html
 
-`npm run dev` runs `server/dev.mjs`, a small preview server in plain Node. It uses port 8000, so it can run beside the Brightloom demo's `npm run dev` on 8787. Stop it with Ctrl+C. To use another port, run `node server/dev.mjs 3000`.
+`npm run dev` runs `server/dev.mjs`, a small preview server in plain Node. It uses port 8000, so it can run beside the MetaDevLand demo's `npm run dev` on 8787. Stop it with Ctrl+C. To use another port, run `node server/dev.mjs 3000`.
 
 The built pages are committed, so you don't need to build anything just to look at the site.
 
@@ -67,7 +67,7 @@ Then commit the new `brightloom/index.html` here.
 
 ## Email sign-ups
 
-The site has one sign-up form, on the hub's list page; Patch Notes and the Brightloom demo link to it. It saves to a
+The site has one sign-up form, on the hub's list page; Patch Notes and the MetaDevLand demo link to it. It saves to a
 private Google Sheet through a small Google Apps Script. Until the script is deployed and its link is in
 `src/signup/endpoint.txt`, the form says sign-ups open soon. `src/signup/README.md` has the steps.
 

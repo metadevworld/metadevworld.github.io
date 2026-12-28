@@ -1,6 +1,6 @@
 # Sign-ups
 
-The site has one sign-up form, on the hub's list page (`index.html#list`; `#join` opens it with Brightloom ticked). It saves to one private Google Sheet:
+The site has one sign-up form, on the hub's list page (`index.html#list`; `#join` opens it with MetaDevLand ticked). It saves to one private Google Sheet:
 **MetaDevWorld sign-ups**, which only its owner can open. It has one row per sign-up: time, first name, email,
 interests, languages, where they are in tech, the page it came from, and which form. Only email is required.
 The pick lists live in `form.js`.
@@ -29,4 +29,4 @@ If you change `apps-script.gs` later, deploy again with Manage deployments > Edi
 ## Send people here from another page
 
 Link to the hub with `?from=` and a short name, for example `index.html?from=news#list` or
-`https://metadevworld.com/?from=brightloom-demo#join`. The Sheet's "Signed up from" column records that name.
+`https://metadevworld.com/?from=metadevland-demo#join`. The Sheet's "Signed up from" column records that name.
