@@ -18,7 +18,10 @@ main{min-height:100%;display:grid;place-items:center;padding:clamp(56px,8vw,80px
 .sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .sky i{position:absolute;width:var(--s);height:var(--s);background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(2px 2px 0 var(--ink))}
 .sky b{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--pink);opacity:.35}
-.card{position:relative;width:min(100%,760px);text-align:center}
+.card{position:relative;isolation:isolate;width:min(100%,760px);text-align:center}
+.planet3d{position:absolute;left:50%;top:0;width:min(600px,100vw);height:clamp(320px,58vw,460px);transform:translateX(-50%);z-index:-1;pointer-events:none}
+.has-3d .planet{visibility:hidden}
+.has-3d .lockup{width:min(78%,310px);margin:44px auto 44px}
 .planet{width:clamp(150px,34vw,230px);height:auto;display:block;margin:0 auto -6px;animation:bob 5s ease-in-out infinite}
 .lockup{width:min(100%,460px);height:auto;display:block;margin:8px auto 0}
 h1{font:700 clamp(34px,7vw,58px)/1.05 Fredoka,Nunito,sans-serif;margin:18px 0 8px}
@@ -107,7 +110,7 @@ for (let i = 0; i < count; i++) {
 /* LAUNCH TIME: the one setting. Use the date and time with its offset from UTC.
    Detroit in winter is -05:00, for example '2027-01-01T12:00:00-05:00' for noon on Jan 1.
    Leave it empty ('') and the page just says coming soon, with no countdown. */
-const LAUNCH = '2026-12-28T12:00:00-05:00';
+const LAUNCH = '2026-12-29T00:00:00-05:00';
 
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, '0');
@@ -199,5 +202,6 @@ if (target && !isNaN(target)) {
 }
 }
 </script>
+<script src="assets/planet3d.js" defer></script>
 </body>
 </html>
