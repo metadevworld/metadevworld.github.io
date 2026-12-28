@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetaDevWorld is coming soon</title>
+<meta name="description" content="MetaDevWorld, a little universe of games, learning and style, is coming soon.">
+<link rel="icon" href="../assets/metadevworld-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff4fa3;--cyan:#2fd6d0;--lime:#d4ff00;--ink:#2a1030;--cream:#fffafd;--blush:#ffe9f4;--mint:#d6f7f4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;background:linear-gradient(180deg,var(--blush) 0%,#ffd6ea 55%,var(--mint) 100%);overflow-x:clip}
+main{min-height:100%;display:grid;place-items:center;padding:clamp(56px,8vw,80px) 18px clamp(28px,6vw,64px);position:relative}
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.sky i{position:absolute;width:var(--s);height:var(--s);background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(2px 2px 0 var(--ink))}
+.sky b{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--pink);opacity:.35}
+.card{position:relative;isolation:isolate;width:min(100%,760px);text-align:center}
+.planet3d{position:absolute;left:50%;top:0;width:min(600px,100vw);height:clamp(320px,58vw,460px);transform:translateX(-50%);z-index:-1;pointer-events:none}
+.has-3d .planet{visibility:hidden}
+.has-3d .lockup{width:min(78%,310px);margin:44px auto 44px}
+.planet{width:clamp(150px,34vw,230px);height:auto;display:block;margin:0 auto -6px;animation:bob 5s ease-in-out infinite}
+.lockup{width:min(100%,460px);height:auto;display:block;margin:8px auto 0}
+h1{font:700 clamp(34px,7vw,58px)/1.05 Fredoka,Nunito,sans-serif;margin:18px 0 8px}
+h1 em{font-style:normal;color:var(--pink)}
+.lede{font-size:clamp(17px,2.4vw,20px);margin:0 auto 26px;max-width:30em}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,18px);margin:0 auto;max-width:620px}
+.tile{background:var(--cream);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:clamp(12px,2.4vw,20px) 6px clamp(10px,2vw,16px)}
+.tile:nth-child(1){background:var(--pink);color:var(--cream)}
+.tile:nth-child(2){background:var(--cyan)}
+.tile:nth-child(3){background:var(--lime)}
+.num{display:block;font:700 clamp(34px,8vw,64px)/1 Fredoka,Nunito,sans-serif;font-variant-numeric:tabular-nums}
+.lab{display:block;margin-top:6px;font:700 clamp(11px,1.6vw,13px) "JetBrains Mono",ui-monospace,monospace;letter-spacing:.02em}
+.when{margin:22px 0 0;font-weight:800}
+.when span{background:var(--cream);border:2.5px solid var(--ink);border-radius:999px;padding:6px 14px;display:inline-block}
+.status{margin:16px 0 0;min-height:1.6em;font:700 clamp(13px,1.8vw,15px) "JetBrains Mono",ui-monospace,monospace;transition:opacity .35s}
+.status.fade{opacity:0}
+#noteSpot{position:fixed;top:62px;left:0;right:0;z-index:5;display:flex;justify-content:center;padding:0 14px;pointer-events:none}
+.note{position:relative;pointer-events:auto;margin:0;max-width:30em;background:var(--lime);border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:10px 40px 10px 16px;font-weight:800;text-align:left;transform:rotate(-1.5deg);animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.note button{position:absolute;top:6px;right:8px;width:26px;height:26px;border:2px solid var(--ink);border-radius:50%;background:var(--cream);font:800 15px/1 Nunito,sans-serif;color:var(--ink);cursor:pointer}
+.clock.jolt .tile{animation:jolt .6s ease-in-out}
+.clock.final .tile{animation:pulse 1s ease-in-out infinite}
+.open h1 em{color:var(--ink);background:var(--lime);padding:0 .18em;border-radius:12px;border:3px solid var(--ink)}
+footer{position:relative;text-align:center;padding:0 16px 24px;font-size:14px}
+/* winter: falling snow, string lights, snow caps and a snow drift, all in the logo's colors */
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.snow span{position:absolute;top:-24px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:var(--cream);border:1.5px solid rgba(42,16,48,.45);box-shadow:1px 1px 0 rgba(42,16,48,.25);opacity:var(--o);animation:fall var(--t) linear var(--d) infinite;will-change:transform}
+.snow span.flake{border:0;border-radius:0;background:var(--c);clip-path:polygon(50% 0,58% 36%,93% 25%,64% 50%,93% 75%,58% 64%,50% 100%,42% 64%,7% 75%,36% 50%,7% 25%,42% 36%)}
+.lights{position:fixed;top:0;left:0;right:0;height:52px;pointer-events:none;z-index:2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='52' viewBox='0 0 150 52'%3E%3Cpath d='M0 6C8 12 12 13 18 13S42 9 50 9 74 15 82 15 110 10 118 10 140 8 150 6' fill='none' stroke='%232a1030' stroke-width='2.5'/%3E%3Crect x='15' y='13' width='6' height='6' rx='1' fill='%232a1030'/%3E%3Cpath d='M18 19c-6 0-8 7-8 11 0 6 4 10 8 10s8-4 8-10c0-4-2-11-8-11Z' fill='%23ff4fa3' stroke='%232a1030' stroke-width='2.5'/%3E%3Ccircle cx='15' cy='26' r='2' fill='%23fffafd' opacity='.8'/%3E%3Crect x='47' y='9' width='6' height='6' rx='1' fill='%232a1030'/%3E%3Cpath d='M50 15c-6 0-8 7-8 11 0 6 4 10 8 10s8-4 8-10c0-4-2-11-8-11Z' fill='%232fd6d0' stroke='%232a1030' stroke-width='2.5'/%3E%3Ccircle cx='47' cy='22' r='2' fill='%23fffafd' opacity='.8'/%3E%3Crect x='79' y='15' width='6' height='6' rx='1' fill='%232a1030'/%3E%3Cpath d='M82 21c-6 0-8 7-8 11 0 6 4 10 8 10s8-4 8-10c0-4-2-11-8-11Z' fill='%23d4ff00' stroke='%232a1030' stroke-width='2.5'/%3E%3Ccircle cx='79' cy='28' r='2' fill='%23fffafd' opacity='.8'/%3E%3Crect x='115' y='10' width='6' height='6' rx='1' fill='%232a1030'/%3E%3Cpath d='M118 16c-6 0-8 7-8 11 0 6 4 10 8 10s8-4 8-10c0-4-2-11-8-11Z' fill='%23ff4fa3' stroke='%232a1030' stroke-width='2.5'/%3E%3Ccircle cx='115' cy='23' r='2' fill='%23fffafd' opacity='.8'/%3E%3C/svg%3E") 0 0/150px 52px repeat-x}
+.tile{position:relative}
+.tile::before{content:"";position:absolute;left:10%;right:10%;top:-13px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 22' preserveAspectRatio='none'%3E%3Cpath d='M3 12C3 5 9 2 18 3c6-3 14-3 20 0 7-3 16-3 22 0 7-3 15-3 21 0 9-1 16 2 16 9 0 3-2 5-5 5-3 0-4-2-6 0-2 3-6 3-8 0-3-2-5 1-8 1s-4-3-7-2c-3 2-6 4-9 0-3-2-6 2-9 1-3-1-4-3-7-1-4 2-8 3-10-1-2-2-5 1-8 0-2-1-4-1-4-5Z' fill='%23fffafd' stroke='%232a1030' stroke-width='2.5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.drift{position:relative;z-index:1;display:block;width:100%;height:clamp(46px,8vw,80px);margin-top:-24px}
+footer{z-index:1}
+footer .cheer{display:inline-block;margin-bottom:8px;background:var(--cream);border:2.5px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:800}
+footer .cheer i{font-style:normal;color:var(--pink)}
+main{z-index:1}
+[hidden]{display:none!important}
+@keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}}
+@keyframes jolt{25%{transform:rotate(-4deg)}50%{transform:rotate(3deg) translateY(-6px)}75%{transform:rotate(-2deg)}}
+@keyframes pulse{50%{transform:scale(1.04)}}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-3deg)}}
+@keyframes fall{from{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(var(--w),55vh,0) rotate(180deg)}to{transform:translate3d(0,112vh,0) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.planet,.note,.clock.jolt .tile,.clock.final .tile{animation:none}.status{transition:none}.snow span{animation:none;top:var(--y)}}
+@media (max-width:460px){.clock{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+ <i style="--s:22px;--c:var(--lime);left:7%;top:9%"></i><i style="--s:16px;--c:var(--cyan);left:86%;top:12%"></i>
+ <i style="--s:18px;--c:var(--pink);left:12%;top:74%"></i><i style="--s:24px;--c:var(--lime);left:90%;top:68%"></i>
+ <i style="--s:14px;--c:var(--cyan);left:48%;top:4%"></i><i style="--s:15px;--c:var(--pink);left:72%;top:88%"></i>
+ <b style="left:25%;top:20%"></b><b style="left:66%;top:28%"></b><b style="left:30%;top:90%"></b><b style="left:80%;top:44%"></b><b style="left:5%;top:45%"></b>
+</div>
+<div class="lights" aria-hidden="true"></div>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main>
+ <section class="card" id="card" aria-labelledby="title">
+  <img class="planet" src="../assets/metadevworld-icon.svg" alt="">
+  <img class="lockup" src="../assets/metadevworld-lockup.svg" alt="MetaDevWorld">
+  <h1 id="title">A whole universe is <em>coming soon</em></h1>
+  <p class="lede" id="lede">Games, learning and style, each on a planet of its own. Get ready to land.</p>
+  <div class="clock" id="clock" role="timer" aria-live="off" hidden>
+   <div class="tile"><span class="num" id="d">0</span><span class="lab">days</span></div>
+   <div class="tile"><span class="num" id="h">00</span><span class="lab">hours</span></div>
+   <div class="tile"><span class="num" id="m">00</span><span class="lab">minutes</span></div>
+   <div class="tile"><span class="num" id="s">00</span><span class="lab">seconds</span></div>
+  </div>
+  <p class="when" id="when" hidden><span></span></p>
+  <p class="status" id="status" hidden></p>
+  <div id="noteSpot"></div>
+ </section>
+</main>
+<svg class="drift" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C40 14 80 16 118 28s70 10 104-6 78-14 110 6 50 18 68 8V60H0Z" fill="var(--cream)" stroke="var(--ink)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+<footer style="background:var(--cream)"><span class="cheer">Happy holidays from MetaDevWorld <i>✦</i></span><br>© MetaDevWorld</footer>
+<script src="../launch.js"></script>
+<script>
+{
+/* snow: fewer flakes on small screens; still and scattered when the visitor turns motion down */
+const snow = document.getElementById('snow'), count = innerWidth < 600 ? 30 : 56, colors = ['var(--pink)', 'var(--cyan)', 'var(--lime)'];
+for (let i = 0; i < count; i++) {
+  const f = document.createElement('span'), r = Math.random, size = 7 + r() * 9;
+  if (i % 6 === 0) { f.className = 'flake'; f.style.setProperty('--c', colors[i % 3]); }
+  f.style.cssText += `--x:${(r() * 100).toFixed(1)}%;--y:${(r() * 96).toFixed(1)}%;--s:${(i % 6 ? size : size + 7).toFixed(1)}px;--o:${(.65 + r() * .35).toFixed(2)};--t:${(9 + r() * 9).toFixed(1)}s;--d:${(-r() * 18).toFixed(1)}s;--w:${((r() - .5) * 80).toFixed(0)}px`;
+  snow.appendChild(f);
+}
+}
+{
+/* LAUNCH TIME: set in launch.js, one folder up, the one setting for the whole site.
+   Left empty there, this page just says coming soon, with no countdown. */
+const LAUNCH = window.MDW_LAUNCH || '';
+const FRONT = location.protocol === 'file:' ? '../index.html' : '../';
+
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, '0');
+const pick = list => list[Math.floor(Math.random() * list.length)];
+let target = LAUNCH ? new Date(LAUNCH) : null, timer = 0;
+
+/* little things to read while you wait: a new line every few seconds */
+const busy = ['Polishing the rings…', 'Untangling the string lights…', 'Giving the planet one more coat of pink…',
+  'Teaching the snowflakes to land softly…', 'Counting snowflakes. We lost count.', 'Asking the lime door to open a little wider…',
+  'Double-checking the stars are sparkly enough…', 'Warming up cocoa for the crew…', 'Fluffing the snow on the tiles…',
+  'Rehearsing the grand entrance…'];
+const almost = ['Almost there…', 'Hold on to your hat…', 'Any second now…'];
+let line = Math.floor(Math.random() * busy.length);
+function rotate(first) {
+  const el = $('status'), left = target - Date.now();
+  line = (line + 1 + Math.floor(Math.random() * (busy.length - 1))) % busy.length;
+  const next = left > 0 && left < 60000 ? pick(almost) : busy[line];
+  if (first) { el.textContent = next; return; }
+  el.classList.add('fade');
+  setTimeout(() => { el.textContent = next; el.classList.remove('fade'); }, 350);
+}
+
+/* a sticker note, for visitors who notice the landing time moved */
+function note(text) {
+  const spot = $('noteSpot');
+  spot.innerHTML = '<p class="note" role="status"><span></span><button type="button" aria-label="Close">×</button></p>';
+  spot.querySelector('span').textContent = text;
+  spot.querySelector('button').onclick = () => { spot.innerHTML = ''; };
+}
+function jolt() { const c = $('clock'); c.classList.remove('jolt'); void c.offsetWidth; c.classList.add('jolt'); }
+
+function open() {
+  clearInterval(timer);
+  document.body.classList.add('open');
+  $('clock').hidden = true; $('when').hidden = true; $('status').hidden = true;
+  $('title').innerHTML = 'MetaDevWorld is <em>open</em>';
+  $('lede').textContent = 'Stepping inside…';
+  try { sessionStorage.setItem('mdw-open', '1'); } catch (e) {}
+  setTimeout(() => location.replace(FRONT), 1800);   /* the front page is the world once the landing time has passed */
+}
+function start() {
+  document.body.classList.remove('open');
+  $('title').innerHTML = 'A whole universe is <em>coming soon</em>';
+  $('lede').textContent = 'Games, learning and style, each on a planet of its own. Get ready to land.';
+  $('clock').hidden = false; $('when').hidden = false; $('status').hidden = false;
+  $('when').firstChild.textContent = 'Landing ' + target.toLocaleString(undefined, { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+  clearInterval(timer); timer = setInterval(tick, 1000); tick();
+}
+function tick() {
+  const left = target - Date.now();
+  if (left <= 0) { open(); return; }
+  const s = Math.floor(left / 1000);
+  $('d').textContent = Math.floor(s / 86400);
+  $('h').textContent = pad(Math.floor(s / 3600) % 24);
+  $('m').textContent = pad(Math.floor(s / 60) % 60);
+  $('s').textContent = pad(s % 60);
+  $('clock').classList.toggle('final', left < 60000);
+}
+
+if (target && !isNaN(target)) {
+  if (target > Date.now()) start(); else open();
+  rotate(true); setInterval(rotate, 6000);
+
+  /* came back and the landing time is different from last visit */
+  let seen = null;
+  try { seen = localStorage.getItem('mdw-landing'); localStorage.setItem('mdw-landing', LAUNCH); } catch (e) {}
+  if (seen && seen !== LAUNCH && target > Date.now()) note(pick([
+    'Plot twist: the landing moved! The planet wanted one more coat of glitter.',
+    'You came back! The landing moved a little. Good things take their time.',
+    'Welcome back, early bird. New landing time, same sparkly planet.']));
+
+  /* still watching? every minute, look for a newer landing time and switch to it on the spot */
+  let current = LAUNCH;
+  if (location.protocol.startsWith('http')) setInterval(async () => {
+    if (document.hidden) return;
+    try {
+      const page = await (await fetch('../launch.js', { cache: 'no-store' })).text();
+      const found = (page.match(/MDW_LAUNCH = '([^']*)'/) || [])[1];
+      const when = found ? new Date(found) : null;
+      if (!when || isNaN(when) || found === current) return;
+      current = found; target = when;
+      try { localStorage.setItem('mdw-landing', found); } catch (e) {}
+      if (when > Date.now()) {
+        start(); jolt();
+        note(pick(['Whoa, you caught it! The landing just moved while you were watching.',
+          'Did you see that? The countdown just changed. You are officially part of the crew.',
+          'Sneaky! The landing moved right in front of you. Thanks for keeping watch.']));
+      } else open();
+    } catch (e) {}
+  }, 60000);
+}
+}
+</script>
+<script src="../assets/planet3d.js" defer></script>
+</body>
+</html>

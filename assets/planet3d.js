@@ -111,7 +111,7 @@
   slot.parentNode.insertBefore(canvas, slot);
   document.body.classList.add('has-3d');
   const mark = document.querySelector('.lockup');
-  if (mark) mark.src = 'assets/metadevworld-wordmark.svg';
+  if (mark) mark.src = new URL('metadevworld-wordmark.svg', (document.currentScript && document.currentScript.src) || location.href).href;   /* found beside this file, wherever the page sits */
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   function size() {
     canvas.style.top = (slot.offsetTop + slot.offsetHeight / 2 - canvas.offsetHeight / 2) + 'px';
