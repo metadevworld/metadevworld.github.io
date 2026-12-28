@@ -1,0 +1,14 @@
+{
+  "name": "metadevworld-site",
+  "private": true,
+  "description": "The MetaDevWorld website",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node server/dev.mjs",
+    "start": "node server/dev.mjs",
+    "build": "node src/hub/build.js && node src/news/build.mjs"
+  }
+}
