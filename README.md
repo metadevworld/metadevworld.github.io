@@ -19,6 +19,12 @@ If a browser can't draw it, the page shows the flat logo instead.
 For the holidays the page has falling snow, string lights, snow on the countdown tiles and a snow drift, all in
 the logo's colors. The snow stays still for visitors who turn motion down in their device settings.
 
+While the countdown runs there is a tiny waiting game. Stars fall over the page, and a tap or a click catches
+one. Lime stars are rare and count for three. The count sits above the clock and is kept in the visitor's own
+browser, with a little cheer at 10, 25, 50 and 100 stars. The stars go away when the countdown ends, and they
+appear in place instead of falling for visitors who turn motion down. The game is plain JavaScript inside
+`index.html` and loads nothing new.
+
 ## Run it on your computer
 
 The page is one file with nothing to build or install. Open `index.html` in a browser, straight from the folder.
