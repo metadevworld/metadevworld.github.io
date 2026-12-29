@@ -6,7 +6,7 @@ Main website for MetaDevWorld courses and programs
 `index.html` is a coming soon page with a countdown. The launch time is the one `LAUNCH` setting near the
 bottom of the file, written with its offset from UTC (Detroit in winter is -05:00). When the countdown
 reaches zero, the page says MetaDevWorld is open and asks visitors to refresh. It's set to
-`2026-12-29T12:00:00-05:00`, noon Eastern on Tue Dec 29.
+`2026-12-30T00:00:00-05:00`, midnight Eastern at the end of Tue Dec 29.
 
 While the countdown runs, a playful line under it changes every few seconds. If a visitor comes back after the
 launch time has changed, a note says the landing moved. If the page is open when a new `LAUNCH` goes live, the
